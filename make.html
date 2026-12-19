@@ -3,154 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F1EA">
-<title>Болзооны урилга хийх — Dokay</title>
+<meta name="theme-color" content="#ffd6d3">
+<title>Болзооны урилга хийх — Докай</title>
 <meta name="description" content="Нэр, асуулт, дуугаа оруулаад өөрийн болзооны урилгын линкийг гарга. Серверт юу ч хадгалагдахгүй.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Болзооны урилгаа өөрөө хий">
 <meta property="og:description" content="Нэр, асуулт, дуу — нэг линк. Сервергүй, серверт юу ч хадгалахгүй.">
 <meta property="og:locale" content="mn_MN">
 <meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Надтай болзоонд явах уу? — баглаа цэцэг, «Тийм» товч (жишээ урилга)">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Onest:wght@400;500;600&display=swap">
 <style>
-:root{--paper:#F7F1EA;--card:#FFFDFB;--ink:#2C2622;--muted:#6F635B;--line:#EADFD4;--rose:#D9566F;--rose-dk:#B8455B;--radius:22px;
-  --font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Onest',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font-body);padding:20px 16px 40px}
-main{max-width:520px;margin:0 auto}
-h1{font:500 2.1rem/1.1 var(--font-display);margin:8px 0 4px}
-h1 em{color:var(--rose)}
-.lead{color:var(--muted);margin-bottom:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-label,.lbl{display:block;font-weight:600;font-size:.95rem;margin:12px 0 6px}
-label:first-child,.lbl:first-child{margin-top:0}
-.note{color:var(--muted);font-size:.85rem;margin-top:4px}
-input[type=text],input[type=tel],input[type=url],textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
-textarea{resize:vertical;min-height:72px}
-select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,.style input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.style{position:relative;cursor:pointer}
-.style input{position:absolute;opacity:0;inset:0}
-.style span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:2px solid var(--line);border-radius:14px;font-size:.85rem;text-align:center;background:#fff}
-.style svg{width:56px;height:42px}
-.style input:checked+span{border-color:var(--rose);background:#FDF0F2}
-.check{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px;min-height:44px}
-.check input{width:22px;height:22px;accent-color:var(--rose)}
-.btn{display:block;width:100%;font:600 1rem var(--font-body);border:0;border-radius:999px;padding:14px 18px;min-height:48px;cursor:pointer;background:var(--rose);color:#fff}
-.btn:hover{background:var(--rose-dk)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.actions{display:grid;gap:8px;margin-top:12px}
-.out{word-break:break-all;font-size:.85rem;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px}
-.err{color:var(--rose-dk);font-size:.9rem;min-height:1.2em;margin-top:6px}
-.privacy{color:var(--muted);font-size:.85rem;text-align:center;margin-top:16px}
-footer{text-align:center;font-size:.85rem;color:var(--muted);margin-top:18px}
-footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.guide summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.guide ol{padding-left:22px;margin:8px 0 10px}
-.guide li{margin-bottom:8px}
-.vlink{display:inline-block;margin-top:10px;color:var(--rose-dk);font-weight:600}
-.vlink[hidden]{display:none}
-select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;width:100%;margin-bottom:12px}
+:root {
+  --ink: #452333;
+  --muted: #77545c;
+  --line: #eac6c4;
+  --rose: #c72850;
+  --rose-dk: #9c2045;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Onest', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  padding: 26px clamp(12px, 4vw, 22px) 20px;
+  color: var(--ink);
+  background: radial-gradient(ellipse 480px 500px at 0 0, #fff6d9, transparent),
+              linear-gradient(165deg, #ffd6d3, #fff5ef 580px, #ffe4e2);
+  font: 16px/1.5 var(--body);
+}
+main { max-width: 540px; margin: auto; }
+header { text-align: center; margin-bottom: 24px; }
+h1 { font: 500 clamp(36px, 11vw, 54px)/1.1 var(--display); letter-spacing: -.03em; }
+h1 em, .note em { color: var(--rose); }
+.lead { margin-top: 6px; color: var(--muted); font-size: clamp(13px, 3.55vw, 15px); }
+h2 { display: flex; align-items: center; gap: 10px; font: 600 clamp(17px, 4.8vw, 21px)/1.3 var(--body); letter-spacing: -.025em; }
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  background: var(--rose);
+  font-size: 15px;
+  border-radius: 50%;
+}
+:focus-visible, .style input:focus-visible + span { outline: 3px solid var(--rose-dk); outline-offset: 3px; }
+.styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2.65vw, 14px); margin-top: 14px; }
+.style { position: relative; cursor: pointer; }
+.style input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.tile {
+  display: block;
+  height: 100%;
+  padding: 3px 3px 6px;
+  border: 2px solid transparent;
+  border-radius: 17px;
+  background: #fffdfb;
+  box-shadow: 0 3px 10px #7b213017, 0 1px 1px #742d3c12;
+  text-align: center;
+  font-size: clamp(12px, 3.45vw, 15px);
+  font-weight: 600;
+  transition: border-color .2s, box-shadow .2s;
+}
+.style:hover .tile { border-color: #edabb1; }
+.style input:checked + .tile { border-color: var(--rose); color: var(--rose-dk); box-shadow: 0 4px 14px #c7285033; }
+.style input:checked + .tile::after {
+  content: '✓';
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--rose);
+  color: white;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  font: bold 14px/1 var(--body);
+}
+
+/* Урилга бүрийн жижиг дүрс */
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .64em;
+  aspect-ratio: 1 / 1.03;
+  margin-bottom: 5px;
+  border-radius: 12px;
+  overflow: hidden;
+  font: 500 clamp(11px, 3.37vw, 17px)/1.04 var(--display);
+}
+.scene i { position: relative; display: block; flex: none; font-style: normal; }
+.scene i::before, .scene i::after { position: absolute; content: ''; }
+.classic { background: radial-gradient(ellipse at 50% 32%, #ffc5c1, #fff2e9 66%); color: #72203b; font-style: italic; }
+.classic i { width: 3.5em; height: 2.7em; background: linear-gradient(60deg, transparent 45%, #73936c 46% 50%, transparent 51%),linear-gradient(-60deg, transparent 45%, #73936c 46% 50%, transparent 51%); }
+.classic i::before {
+  width: 1em; height: 1em; border-radius: 50%; background: #ffcf62; left: 1.25em; top: .6em;
+  box-shadow: 0 -.52em #f84065, .53em -.24em #ff7386, .53em .3em #e9224e, 0 .57em #ff7580, -.53em .3em #e62253, -.53em -.24em #ff8392,
+              -1.12em .3em 0 .22em #ff9c77, 1.12em .3em 0 .22em #dc1e48, -1.56em .85em #66956e, 1.56em .85em #66956e;
+}
+.classic i::after { inset: auto 0 -.26em; content: '∞'; font: bold 1.3em/.75 Georgia, serif; color: #c82448; }
+.envelope { background: radial-gradient(#fffaf2, #e8d8c0); font-style: italic; color: #473222; }
+.envelope i {
+  width: 4.8em; height: 3em; border-radius: .16em;
+  background: conic-gradient(from 57deg, #d7af80 0 66deg, #e3bf95 66deg 180deg, #dbb386 180deg 246deg, #b58655 246deg);
+  box-shadow: 0 .4em .65em #65452b44;
+}
+.envelope i::after { content: '♥'; inset: 0; margin: auto; width: 1.55em; height: 1.55em; border-radius: 50%; background: #b52526; color: #ffe1bd; font: .85em/1.55 Georgia, serif; box-shadow: inset 0 0 0 2px #8c1518; }
+.stars {
+  color: #fff9e4;
+  background: radial-gradient(1px 1px at 22% 51%, white, transparent) 0 0 / 19px 23px,
+              radial-gradient(1.5px 1.5px at 80% 28%, #f4dc96, transparent) 0 0 / 41px 31px,
+              linear-gradient(160deg, #1c285b, #070b22);
+}
+.stars i { width: 2em; height: 2em; border-radius: 50%; box-shadow: .48em .32em #fff1bf; transform: translate(-.25em, -.28em) rotate(20deg); }
+.stars i::before { content: '✦'; left: -.65em; top: 1em; color: #ffdc8e; text-shadow: 0 0 .45em #ffcb53; }
+.ticket { background: repeating-linear-gradient(90deg, #4b0615, #b6273a 8%, #570818 15%); color: #fff1c8; font-family: Georgia, serif; font-weight: bold; }
+.ticket i { width: 5em; height: 2.6em; background: #231419; border: 1px solid #ffe598; border-radius: .25em; box-shadow: 0 .35em .65em #170307aa; }
+.ticket i::before { inset: .25em .4em; border-block: .23em dotted #ffd684; content: '★'; line-height: 1.5; text-shadow: 0 0 .6em orange; }
+.glow { background: radial-gradient(ellipse at 45% 28%, #502854, #170e2c 64%); color: #fff2f8; }
+.glow i { color: #ffc4e6; font: 3.2em/.8 Arial, sans-serif; text-shadow: 0 0 .12em #ff83bc, 0 0 .32em #ff66bd; }
+.cafe { background: radial-gradient(ellipse at 35% 0%, #825636, #311f17 80%); color: #fff1d3; }
+.cafe i { width: 3em; height: 2.4em; margin-top: .6em; background: #ebbf92; color: #fff8e2; border-radius: 50% 50% 42% 42% / 16% 16% 42% 42%; border: 1px solid #799770; }
+.cafe i::before { content: '♥'; inset: 0 0 auto; background: #774632; border-radius: 50%; line-height: .78; }
+.cafe i::after { inset: .55em -.9em auto auto; width: .9em; height: 1.12em; border: .22em solid #d9ac7c; border-left: none; border-radius: 0 50% 50% 0; }
+.scratch { background: linear-gradient(140deg, #e0ccf6, #ffedd9 54%, #b9e6db); }
+.scratch i { width: 4.5em; height: 2.6em; background: linear-gradient(135deg,#b2a6bd,#fff 46%,#beb3c0); border-radius: .4em; box-shadow: 0 .2em .5em #6e386329; }
+.scratch i::before { inset: .45em .65em; content: '♥'; color: #ba3c72; background: #fff3ef; line-height: 1.6; border-radius: 65% 30%; transform: rotate(-12deg); }
+.neon, .cyber { font: 600 clamp(10px, 2.9vw, 14px)/1.15 var(--body); color: white; }
+.neon { background: radial-gradient(ellipse at top, #552075, #100922); }
+.neon i { width: 3.65em; height: 3.65em; transform: rotate(-9deg); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.neon b { color: #ff7bc9; border: 1px solid; box-shadow: inset 0 0 5px currentColor, 0 0 4px currentColor; }
+.neon b:nth-child(2) { color: #b79aff; }
+.neon b:nth-child(3) { color: #73ffe5; }
+.neon b:last-child { color: #ffd18f; }
+.cyber {
+  background: linear-gradient(#7ffcff12 1px, transparent 1px) 0 0 / 11px 11px,
+              linear-gradient(90deg, #7ffcff12 1px, transparent 1px) 0 0 / 11px 11px, #05101b;
+  color: #83ffff; text-transform: uppercase; font-family: monospace;
+}
+.cyber i { width: 5.1em; height: 3em; border: 1px solid; background: #0b2033; box-shadow: .2em .2em #c057a3; }
+.cyber i::before { content: '> ♥_'; inset: 0; font: bold 1.35em/2 monospace; text-shadow: 0 0 6px; }
+
+/* Нэр, дуу, хариу */
+.box {
+  border: 1px solid #fff;
+  border-radius: 22px;
+  margin-top: 18px;
+  background: #fffdfb;
+  box-shadow: 0 5px 20px #8129330e;
+  padding: clamp(14px, 4vw, 22px);
+}
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.box label { display: block; font-size: 15px; font-weight: 600; margin: 16px 0 6px; }
+.note, .privacy, footer { color: var(--muted); font-size: 13px; margin-top: 6px; }
+input:not([type=radio]):not([type=checkbox]), textarea, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font: inherit;
+  color: inherit;
+  background: #fffaf7;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+textarea { resize: vertical; }
+.box .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 0; }
+.check input { flex: none; width: 22px; height: 22px; accent-color: var(--rose); }
+.btn {
+  display: block;
+  width: 100%;
+  font: 600 17px/1.3 var(--body);
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  min-height: 52px;
+  cursor: pointer;
+  background: linear-gradient(116deg, #e23c56, #bc164b);
+  color: #fff;
+  box-shadow: 0 8px 18px #bd1d492b;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover { background: var(--rose-dk); }
+.btn.ghost { background: transparent; color: var(--rose-dk); border: 1.5px solid var(--line); box-shadow: none; }
+button[type=submit] { margin-top: 18px; min-height: 56px; }
+.actions { display: grid; gap: 10px; }
+#result { scroll-margin-top: 18px; }
+.out { word-break: break-all; max-height: 8em; overflow: auto; user-select: all; font-size: 14px; background: #fff5f3; border-radius: 12px; padding: 12px; margin: 14px 0; }
+.err { color: var(--rose-dk); font-size: 14px; margin-top: 6px; }
+.err:empty, .note:empty { display: none; }
+.privacy, footer { text-align: center; margin-top: 18px; }
+footer a, .guide a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rose-dk); }
+.guide { font-size: 14px; margin-top: 12px; color: var(--muted); }
+.guide summary { min-height: 44px; cursor: pointer; line-height: 44px; text-align: center; font-weight: 600; }
+.guide p { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Болзооны <em>урилга</em> хийх</h1>
-  <p class="lead">Нэр, асуулт, дуугаа бөглөөд нэг линк гарга. Түүнийгээ хайртай хүндээ илгээ.</p>
-
-  <details class="box guide" open>
-    <summary>Яаж хийх вэ? — 5 алхам</summary>
-    <ol>
-      <li><b>Нэрээ бич.</b> «Хэнд» — урих хүнийхээ нэр. «Хэнээс» — өөрийн нэр (хоосон орхивол «Нууц хүн 🤫» гэж гарна).</li>
-      <li><b>Хэв маягаа сонго.</b> Доорх жижиг зургуудаас аль нэг дээр нь дар.</li>
-      <li><b>Дуу нэмэх бол</b> (заавал биш): YouTube апп-аар дуугаа нээ → <b>Хуваалцах</b> (Share) → <b>Линк хуулах</b> (Copy link) → «Дуу» гэсэн нүдэнд удаан дараад <b>Буулгах</b> (Paste). «Дуу олдлоо ✓» гэж гарвал болсон.</li>
-      <li><b>Хариугаа хаанаас авах вэ?</b> Утасны дугаар, эсвэл Messenger нэрээ бич. Хоёулаа заавал биш.</li>
-      <li><b>«Линк гаргах»</b> дар → <b>«Урьдчилж үзэх»</b>-ээр шалга → <b>«Хуулах»</b> дараад Messenger-ээр илгээ.</li>
-    </ol>
-    <p class="note">Дуу өөрөө эхлэхгүй бол санаа зоволтгүй — утас дууг хаадаг. Нээсэн хүн «▶ Дууг сонсох» товч дарна.</p>
-    <a class="vlink" href="zaavar.html">Зурагтай зааврыг үзэх →</a>
-    <a class="vlink" id="guideVideo" href="#" target="_blank" rel="noopener" hidden>▶ Видео зааврыг YouTube-ээс үзэх</a>
-  </details>
+  <header>
+    <h1>Болзооны <em>урилга</em></h1>
+    <p class="lead">Загвараа сонгоод өөрийн үгээр уриарай.</p>
+  </header>
 
   <form id="form" novalidate>
-    <div class="box">
+    <section>
+      <h2 id="styleLbl"><span class="step">1</span> Загвараа сонго</h2>
+      <div class="styles" role="radiogroup" aria-labelledby="styleLbl">
+        <label class="style">
+          <input type="radio" name="style" value="index.html" checked>
+          <span class="tile"><span class="scene classic" aria-hidden="true"><i></i><span>Болзоонд<br>явах уу?</span></span>Сонгодог</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="envelope.html">
+          <span class="tile"><span class="scene envelope" aria-hidden="true"><i></i><span>Чамд<br>зориулав</span></span>Дугтуй</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="stars.html">
+          <span class="tile"><span class="scene stars" aria-hidden="true"><i></i><span>Оддын<br>доор</span></span>Шөнийн од</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="ticket.html">
+          <span class="tile"><span class="scene ticket" aria-hidden="true"><i></i><span>Өнөө<br>орой</span></span>Тасалбар</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="glow.html">
+          <span class="tile"><span class="scene glow" aria-hidden="true"><i>♡</i><span>Ганцхан<br>асуулт</span></span>Гэрэлтэх</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="cafe.html">
+          <span class="tile"><span class="scene cafe" aria-hidden="true"><i></i><span>Нэг аяга<br>кофе</span></span>Кафе</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="scratch.html">
+          <span class="tile"><span class="scene scratch" aria-hidden="true"><i></i><span>Нууц<br>урилга</span></span>Хусах карт</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="neon.html">
+          <span class="tile"><span class="scene neon" aria-hidden="true"><i><b></b><b></b><b></b><b></b></i><span>Өнгөө<br>сонгоорой</span></span>Неон мэргэ</span>
+        </label>
+        <label class="style">
+          <input type="radio" name="style" value="cyber.html">
+          <span class="tile"><span class="scene cyber" aria-hidden="true"><i></i><span>Хамт<br>бүтээе</span></span>Кибер</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span class="step">2</span> Хэнийг урих вэ?</h2>
       <div class="row">
         <div><label for="to">Хэнд</label><input type="text" id="to" maxlength="24" placeholder="Сараа" autocomplete="off" required></div>
         <div><label for="from">Хэнээс</label><input type="text" id="from" maxlength="24" placeholder="Батаа" autocomplete="off"></div>
       </div>
-      <label for="ask">Асуулт</label>
-      <textarea id="ask" maxlength="120">Надтай *болзоонд* явах уу?</textarea>
-      <p class="note">* тэмдгийн дунд бичсэн үг (жишээ нь *болзоонд*) ягаанаар, налуу гарна.</p>
-    </div>
-
-    <div class="box">
-      <p class="lbl" id="styleLbl">Хэв маяг</p>
-      <div class="styles" role="radiogroup" aria-labelledby="styleLbl">
-        <label class="style"><input type="radio" name="style" value="index.html" checked><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#F7F1EA"/><g transform="translate(28 21)" fill="#E98DA2"><circle r="5" fill="#D9566F"/><ellipse cy="-10" rx="5" ry="8"/><ellipse cy="10" rx="5" ry="8"/><ellipse cx="-10" rx="8" ry="5"/><ellipse cx="10" rx="8" ry="5"/></g></svg>Сонгодог</span></label>
-        <label class="style"><input type="radio" name="style" value="envelope.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect x="4" y="8" width="48" height="30" rx="3" fill="#C9A47A"/><path d="M4 9l24 17 24-17" fill="none" stroke="#9C7A55" stroke-width="2"/><circle cx="28" cy="25" r="5" fill="#B8323F"/></svg>Дугтуй</span></label>
-        <label class="style"><input type="radio" name="style" value="ticket.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect x="3" y="10" width="50" height="24" rx="4" fill="#F2C14E"/><path d="M38 10v24" stroke="#2C2622" stroke-dasharray="3 3"/><rect x="9" y="17" width="22" height="3" fill="#2C2622"/><rect x="9" y="24" width="14" height="3" fill="#2C2622"/></svg>Тасалбар</span></label>
-        <label class="style"><input type="radio" name="style" value="stars.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#141A33"/><g fill="#FFE9A8"><circle cx="12" cy="12" r="1.6"/><circle cx="40" cy="9" r="1.2"/><circle cx="30" cy="22" r="2.2"/><circle cx="18" cy="30" r="1.2"/><circle cx="46" cy="30" r="1.6"/></g></svg>Шөнийн од</span></label>
-        <label class="style"><input type="radio" name="style" value="scratch.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect x="4" y="6" width="48" height="30" rx="5" fill="#D8B45A"/><path d="M10 26c8-10 14 4 22-6s10 2 14-4" stroke="#FFFDFB" stroke-width="5" stroke-linecap="round" fill="none"/></svg>Хусах карт</span></label>
-        <label class="style"><input type="radio" name="style" value="neon.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#140A24"/><g fill="none" stroke-width="2"><rect x="10" y="8" width="16" height="12" stroke="#FF5FC8"/><rect x="30" y="8" width="16" height="12" stroke="#A78BFA"/><rect x="10" y="23" width="16" height="12" stroke="#5EEAD4"/><rect x="30" y="23" width="16" height="12" stroke="#FCD34D"/></g></svg>Неон мэргэ</span></label>
-        <label class="style"><input type="radio" name="style" value="cyber.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#06141A"/><rect x="6" y="6" width="44" height="30" rx="3" fill="none" stroke="#22D3EE" stroke-width="2"/><path d="M12 16l5 4-5 4" fill="none" stroke="#22D3EE" stroke-width="2"/><rect x="21" y="23" width="12" height="2.5" fill="#F472B6"/></svg>Кибер</span></label>
-        <label class="style"><input type="radio" name="style" value="glow.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#1C0F2A"/><circle cx="28" cy="21" r="15" fill="#F9A8D4" opacity=".25"/><path d="M28 31s-10-6-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 6-10 12-10 12z" fill="#F9A8D4"/></svg>Гэрэлтэх</span></label>
-        <label class="style"><input type="radio" name="style" value="cafe.html"><span>
-          <svg viewBox="0 0 56 42" aria-hidden="true"><rect width="56" height="42" rx="8" fill="#3B2A20"/><path d="M15 16h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#E8B88A"/><path d="M35 19h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#E8B88A" stroke-width="2.5"/><path d="M21 7c-2 3 2 4 0 7M28 7c-2 3 2 4 0 7" stroke="#F5E6D3" stroke-width="1.6" fill="none"/></svg>Кафе</span></label>
+      <p class="note">Нэрээ нуумаар байвал «Хэнээс» хэсгийг хоосон үлдээгээрэй.</p>
+      <div id="question">
+        <label for="ask">Юу гэж урих вэ?</label>
+        <textarea id="ask" rows="2" maxlength="120">Надтай *болзоонд* явах уу?</textarea>
+        <p class="note" id="plainNote" hidden>Энэ загварт одны тэмдэггүйгээр асуулт харагдана.</p>
+        <p class="note" id="emNote">Онцлох үгээ хоёр одны дунд бичээрэй. Жишээ нь <em>*болзоонд*</em>.</p>
       </div>
-    </div>
+      <p class="note" id="quizNote" hidden>«Кибер» загварт та хоёрын болзоог гурван асуултын хариугаар төлөвлөнө.</p>
+      <label class="check" id="whenLabel"><input type="checkbox" id="when" checked> Өдөр, цаг, газар сонгуулах</label>
+    </section>
 
-    <div class="box">
-      <label for="yt">Дуу — YouTube линк (заавал биш)</label>
-      <input type="url" id="yt" inputmode="url" placeholder="https://youtu.be/…  эсвэл  …watch?v=…&t=1m30s" autocomplete="off">
-      <p class="note" id="ytNote" aria-live="polite">Хэдэн секундээс эхлэхийг линкийн <b>t=</b> хэсгээс уншина.</p>
-      <label class="check"><input type="checkbox" id="vid" checked> Дууны бичлэгийг (дүрсийг) харуулах</label>
-      <label for="dock">Дууны тоглуулагч хаана байх</label>
-      <select id="dock">
-        <option value="inline" selected>Картын дотор</option>
-        <option value="corner">Дэлгэцийн буланд</option>
-      </select>
-
+    <section class="box">
+      <h2><span class="step">3</span> Дуу ба хариу</h2>
+      <p class="note">Энэ хэсгийг хүсвэл алгасаж болно.</p>
+      <label for="yt">Дууны линк</label>
+      <input type="url" id="yt" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" aria-describedby="ytNote">
+      <p class="note" id="ytNote" aria-live="polite">Юүтүбээс дууныхаа линкийг хуулж оруулаарай.</p>
+      <div id="musicOptions" hidden>
+        <label for="dock">Дууны тоглуулагчийн байрлал</label>
+        <select id="dock">
+          <option value="inline" selected>Картын дотор</option>
+          <option value="corner">Дэлгэцийн буланд</option>
+        </select>
+      </div>
       <div class="row">
-        <div><label for="ph">Хариу авах утас (заавал биш)</label><input type="tel" id="ph" inputmode="tel" placeholder="99112233" autocomplete="off"></div>
-        <div><label for="ms">Messenger нэр (заавал биш)</label><input type="text" id="ms" placeholder="bataa.mn" autocomplete="off"></div>
+        <div><label for="ph">Утас</label><input type="tel" id="ph" inputmode="tel" placeholder="Дугаар" autocomplete="off"></div>
+        <div><label for="ms">Мессенжер</label><input type="text" id="ms" placeholder="bataa.mn" autocomplete="off" autocapitalize="none"></div>
       </div>
-      <p class="note">Messenger нэр — m.me/<b>энэ хэсэг</b>. Хоёулаа хоосон байж болно.</p>
-
-      <label class="check"><input type="checkbox" id="when" checked> Өдөр, цаг, газар сонгуулах</label>
-    </div>
+      <p class="note">Хариу авах утасны дугаар эсвэл Мессенжерийн нэрээ бичээрэй. Линктэй хүн бүр оруулсан мэдээллийг тань харах боломжтой.</p>
+    </section>
 
     <button class="btn" type="submit">Линк гаргах</button>
     <p class="err" id="err" role="alert"></p>
-    <p class="note" id="msNote" aria-live="polite"></p>
   </form>
 
   <section class="box" id="result" hidden aria-live="polite">
-    <p class="lbl">Таны линк бэлэн боллоо 💌</p>
+    <h2><span class="step">✓</span> Урилга бэлэн боллоо!</h2>
+    <p class="note" id="msNote"></p>
     <p class="out" id="link"></p>
     <div class="actions">
+      <a class="btn ghost" id="preview" href="#" target="_blank" rel="noopener">Урьдчилж үзэх</a>
       <button class="btn" id="copy" type="button">Хуулах</button>
-      <a class="btn ghost" id="preview" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Урьдчилж үзэх</a>
-      <button class="btn ghost" id="share" type="button" hidden>Messenger-ээр хуваалцах</button>
+      <button class="btn ghost" id="share" type="button" hidden>Хуваалцах</button>
     </div>
   </section>
 
-  <p class="privacy">Бүх зүйл таны утсан дотор хийгдэнэ. Бид серверт юу ч илгээхгүй, хадгалахгүй — өгөгдөл линк дотроо л явна (линктэй хүн бүр утасны дугаарыг харж чадна). Маягтыг дараа нь бөглөхөд хялбар болгох үүднээс зөвхөн энэ төхөөрөмж санана.</p>
+  <details class="guide">
+    <summary>Урилгаа хэрхэн илгээх вэ?</summary>
+    <p>«Линк гаргах» товчийг дараад «Урьдчилж үзэх» хэсгээс урилгаа шалгаарай. Дараа нь «Хуулах» товчийг дарж, чатандаа буулгаад илгээгээрэй.</p>
+    <p>Дуу нэмэх бол Юүтүбээс дуугаа нээгээд «Хуваалцах», «Линк хуулах» гэж сонгоно. Хуулсан линкээ «Дууны линк» хэсэгт буулгаарай.</p>
+    <p>Дуу өөрөө эхлэхгүй бол урилга нээсэн хүн «Дууг сонсох» товчийг дарж болно.</p>
+    <a href="zaavar.html">Зурагтай заавар үзэх →</a>
+    <a id="guideVideo" href="#" target="_blank" rel="noopener" hidden>Видео заавар үзэх →</a>
+  </details>
+  <p class="privacy">Урилгын мэдээлэл линк дотор хадгалагдана. Линк гаргасны дараа энэ төхөөрөмж маягтад оруулсан мэдээллийг санана.</p>
 </main>
-<footer><a href="https://ghostshdee.github.io/" target="_blank" rel="noopener">Dokay-оор хийсэн</a></footer>
+<footer><a href="https://ghostshdee.github.io/" target="_blank" rel="noopener">Докай</a></footer>
 
 <script>
 const BASE = 'https://ghostshdee.github.io/urilga-bolzoo/';
@@ -207,9 +382,22 @@ function linkFor(file, hash) {
 }
 
 const fields = ['to', 'from', 'ask', 'yt', 'ph', 'ms', 'dock'];
+const chosenStyle = () => document.querySelector('[name=style]:checked').value;
+function supportsPlan(file) {
+  return !['cyber.html', 'neon.html', 'glow.html', 'cafe.html'].includes(file);
+}
+
+function updateStyle() {
+  const file = chosenStyle();
+  $('question').hidden = file === 'cyber.html';
+  $('quizNote').hidden = file !== 'cyber.html';
+  $('plainNote').hidden = supportsPlan(file);
+  $('emNote').hidden = $('whenLabel').hidden = !supportsPlan(file);
+}
+
 function save() {
   try {
-    const o = { style: document.querySelector('[name=style]:checked').value, when: $('when').checked, vid: $('vid').checked };
+    const o = { style: chosenStyle(), when: $('when').checked };
     fields.forEach((f) => { o[f] = $(f).value; });
     localStorage.setItem(SAVE_KEY, JSON.stringify(o));
   } catch (e) { /* хувийн горимд хадгалахгүй — асуудалгүй */ }
@@ -220,41 +408,59 @@ function restore() {
     if (!o) return;
     fields.forEach((f) => { if (typeof o[f] === 'string') $(f).value = o[f]; });
     $('when').checked = o.when !== false;
-    $('vid').checked = o.vid !== false;
     const r = document.querySelector(`[name=style][value="${CSS.escape(o.style || '')}"]`);
     if (r) r.checked = true;
   } catch (e) { /* хуучин өгөгдөл эвдэрсэн бол үл тооно */ }
 }
 
-$('yt').addEventListener('input', () => {
+const songHint = $('ytNote').textContent;
+function updateSong() {
   const y = parseYouTube($('yt').value);
-  $('ytNote').textContent = !$('yt').value.trim() ? 'Хэдэн секундээс эхлэхийг линкийн t= хэсгээс уншина.'
-    : y ? `Дуу олдлоо ✓ ${y.t ? `${Math.floor(y.t / 60)}:${String(y.t % 60).padStart(2, '0')}-ээс эхэлнэ` : 'эхнээс нь эхэлнэ'}`
-    : 'Энэ YouTube линкийг танисангүй. youtu.be/… эсвэл …watch?v=… хэлбэрээр оруулна уу.';
+  $('musicOptions').hidden = !y?.id;
+  $('ytNote').textContent = !y ? 'Линкээ шалгаарай. Юүтүбийн дууны линк хэрэгтэй.'
+    : !y.id ? songHint : y.t ? `Дуу олдлоо ✓ Эхлэх хугацаа ${Math.floor(y.t / 60)}:${String(y.t % 60).padStart(2, '0')}`
+    : 'Дуу олдлоо ✓';
+}
+$('yt').addEventListener('input', updateSong);
+$('form').addEventListener('input', (e) => {
+  if (e.target.name === 'style') updateStyle();
+  $('result').hidden = true;
+  $('err').textContent = '';
 });
+
+function showError(id, text) {
+  const field = $(id);
+  field.after($('err'));
+  $('err').textContent = text;
+  field.focus();
+}
 
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   $('err').textContent = ''; $('msNote').textContent = '';
   const to = clean($('to').value, 24);
-  if (!to) { $('err').textContent = 'Хэнд илгээхээ бичнэ үү.'; $('to').focus(); return; }
+  if (!to) return showError('to', 'Урих хүнийхээ нэрийг бичээрэй.');
   const y = parseYouTube($('yt').value);
-  if (!y) { $('err').textContent = 'YouTube линк буруу байна — засна уу, эсвэл хоосон орхино уу.'; $('yt').focus(); return; }
+  if (!y) return showError('yt', 'Дууны линкээ засаарай эсвэл хоосон үлдээгээрэй.');
   const ph = $('ph').value.replace(/[\s-]/g, '');
-  if (ph && !/^\+?[0-9]{6,15}$/.test(ph)) { $('err').textContent = 'Утасны дугаар 6–15 оронтой тоо байна.'; $('ph').focus(); return; }
+  if (ph && !/^\+?[0-9]{6,15}$/.test(ph)) return showError('ph', 'Дугаар 6–15 оронтой байх ёстой.');
   let ms = $('ms').value.trim().replace(/^(https?:\/\/)?(www\.)?m\.me\//i, '');
-  if (ms && !/^[A-Za-z0-9.]{1,50}$/.test(ms)) { ms = ''; $('msNote').textContent = 'Messenger нэрийг алгаслаа — «Чатанд хуулах» товч хангалттай.'; }
+  if (ms && !/^[A-Za-z0-9.]{1,50}$/.test(ms)) { ms = ''; $('msNote').textContent = 'Мессенжерийн нэр буруу тул линкэд оруулаагүй.'; }
 
+  const file = chosenStyle();
+  const plan = supportsPlan(file);
   const o = { v: 1, to };
-  const from = clean($('from').value, 24); if (from) o.from = from;
-  const ask = clean($('ask').value, 120); if (ask) o.ask = ask;
+  const from = clean($('from').value, 24);
+  /* Тоглоомтой загваруудад нэр хоосон бол жишээ нэр гардаг. */
+  if (from || !plan) o.from = from || 'Нууц хүн';
+  const ask = clean($('ask').value, 120);
+  if (file !== 'cyber.html' && ask) o.ask = plan ? ask : ask.replace(/\*/g, '');
   if (y.id) { o.yt = y.id; if (y.t) o.t = y.t; }
   o.dk = $('dock').value === 'corner' ? 'corner' : 'inline';
   if (ph) o.ph = ph;
   if (ms) o.ms = ms;
   o.when = $('when').checked ? 1 : 0;
 
-  const file = document.querySelector('[name=style]:checked').value;
   const url = linkFor(file, encode(o));
   $('link').textContent = url;
   $('preview').href = url;
@@ -284,6 +490,8 @@ $('share').addEventListener('click', () => {
 
 if (GUIDE_VIDEO) { $('guideVideo').href = GUIDE_VIDEO; $('guideVideo').hidden = false; }
 restore();
+updateStyle();
+updateSong();
 </script>
 <script>
 /* Зочны тоолуур — хувь хүнийг танихгүй (нэр, утас, IP, cookie хадгалахгүй). Эх: Vault/Ажлууд/Зочны тоолуур. Гараар бүү зас — build-count.py urilga-bolzoo. Утас/газрын зураг дарахад dkCount('call'|'map'). */

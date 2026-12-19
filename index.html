@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F6EFE7">
+<meta name="theme-color" content="#ffdfd9">
 <title>Чамд нэг жижиг асуулт байна</title>
 <meta name="description" content="Надтай болзоонд явах уу? — жижигхэн асуулт.">
 
@@ -25,202 +25,197 @@
 
 <style>
 :root {
-  --paper:   #F7F1EA;   /* дулаан цаас */
-  --card:    #FFFDFB;
-  --ink:     #2C2622;
-  --muted:   #8C7F76;
-  --line:    #EADFD4;
-  --rose:    #D9566F;   /* гол өнгө — «Тийм» */
-  --rose-dk: #B8455B;
-  --leaf:    #7A9A6B;
-  --radius:  22px;
+  --paper: #ffdfd9;
+  --card: #fffaf6;
+  --ink: #492131;
+  --muted: #79505a;
+  --line: #efc9c8;
+  --rose: #c62950;
+  --rose-dk: #9f1f43;
+  --button: linear-gradient(114deg, #e23c56, #c31c4b 85%);
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body:    'Onest', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, sans-serif;
 }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 body {
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px clamp(12px, 4vw, 22px) 8px;
   background:
-    radial-gradient(70% 55% at 50% 0%, #FDF7F1 0%, transparent 70%),
-    var(--paper);
+    radial-gradient(ellipse at 12% 9%, #fff6d8, transparent 54%),
+    radial-gradient(ellipse at 100% 19%, #ffb2b5, transparent 57%),
+    radial-gradient(ellipse at 0% 93%, #ffb6bf, transparent 60%),
+    linear-gradient(160deg, var(--paper), #ffefdc);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font: 16px/1.5 var(--font-body);
   overflow-x: hidden;
 }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--rose-dk); outline-offset: 3px; }
 
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
-
-/* ── Арын хөвөх дэлбээ — зөвхөн transform, дарагддаггүй ── */
-.drift {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
+/* Арын дэлбээ */
+.drift { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .drift-petal {
   position: absolute;
   top: 0;
   left: var(--x);
   width: var(--s);
-  height: calc(var(--s) * 1.3);
-  border-radius: 80% 0 80% 0;   /* дэлбээний хэлбэр */
-  background: linear-gradient(135deg, #F2A6B6, #E98DA2);
-  opacity: .45;
-  transform: translate3d(0, -12vh, 0);
-  animation: drift var(--d) linear var(--delay) infinite;
-  will-change: transform;
+  height: calc(var(--s) * 1.45);
+  border-radius: 90% 30% 80% 15%;
+  background: linear-gradient(120deg, #fffcdf, #ff8997 48%, #ec496e);
+  opacity: .65;
+  animation: drift var(--d) ease-in-out var(--delay) infinite;
 }
 @keyframes drift {
-  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
-  to   { transform: translate3d(var(--sway), 115vh, 0) rotate(300deg); }
+  from { transform: translate(0, -12vh) rotate(0); }
+  50% { transform: translate(var(--sway), 52vh) rotate(190deg); }
+  to { transform: translate(0, 116vh) rotate(345deg); }
 }
 
-/* ── Карт ── (transform бүү өг — fixed элементүүд эвдэрнэ) */
+/* Захын нарийн хүрээтэй урилга */
 .card {
   position: relative;
   z-index: 1;
-  width: min(420px, 100%);
-  padding: 30px 26px 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(44, 38, 34, .04), 0 18px 50px rgba(44, 38, 34, .09),
-              0 30px 80px -30px rgba(217, 86, 111, .22);
+  width: min(434px, 100%);
+  padding: clamp(22px, 4svh, 36px) clamp(18px, 5vw, 26px) clamp(26px, 4.6svh, 38px);
+  border: 1px solid #fff;
+  border-radius: 32px;
+  background: radial-gradient(ellipse at 50% 30%, #ffe1d9, transparent 53%),
+              linear-gradient(168deg, #fffaf2, #fffcf8 61%, #fff0ed);
+  box-shadow: 0 24px 60px -18px #97224345, 0 6px 16px #aa463016;
   text-align: center;
+  overflow-wrap: anywhere;
 }
-/* Дээрээс тусах зөөлөн ягаан гэрэл */
 .card::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(85% 45% at 50% 0%, rgba(242, 166, 182, .22), transparent 70%);
+  inset: 7px;
   pointer-events: none;
+  border: 1px solid #df93855c;
+  border-radius: 25px;
 }
-
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: .22em;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.ask {
-  margin-top: 14px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(30px, 8.5vw, 40px);
-  line-height: 1.15;
-}
-.ask em { font-style: italic; color: var(--rose); }
-
-.hint {
-  margin-top: 10px;
-  min-height: 1.6em;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-/* ── Цэцэг — «Тийм» рүү ойртох тусам дэлгэрнэ ── */
-.bloom { margin: 18px auto 6px; width: 132px; height: 132px; }
-.petal {
-  transform-origin: 60px 60px;
-  transform: rotate(var(--a)) scale(var(--open, .18));
-  opacity: calc(.35 + var(--open, .18) * .65);
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .55s ease;
-}
-.core { transform-origin: 60px 60px; transform: scale(calc(.6 + var(--open, .18) * .4)); transition: transform .55s ease; }
-.stem { stroke-dasharray: 60; stroke-dashoffset: calc(60 - var(--open, .18) * 60); transition: stroke-dashoffset .6s ease; }
-
-/* ── Товчнууд ── */
-.actions {
-  position: relative;
-  margin-top: 20px;
+.dedication, .when-q {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 62px;
+}
+.dedication {
+  color: #9b354b;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.dedication::before, .dedication::after, .when-q::before, .when-q::after {
+  content: '';
+  flex: 1;
+  max-width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #da8877);
+}
+.dedication::after, .when-q::after { transform: rotate(180deg); }
+.dodges:not([hidden]) + .eyebrow, .answered .dedication { display: none; }
+
+/* Голын давхар дэлбээ эхэндээ хагас дэлгэрсэн байна. */
+.bloom {
+  display: block;
+  width: min(100%, 332px);
+  height: auto;
+  max-height: 34svh;
+  margin: 10px auto 12px;
+  overflow: visible;
+}
+.bloom .outer, .bloom .inner, .bloom .side {
+  transform-origin: 0 0;
+  transition: transform .78s cubic-bezier(.19, 1, .32, 1);
+}
+.bloom .outer { transform: rotate(calc(var(--open) * 24deg)) scale(calc(.73 + var(--open) * .37)); }
+.bloom .inner { transform: rotate(calc(var(--open) * -28deg)) scale(calc(.67 + var(--open) * .36)); transition-delay: .08s; }
+.bloom .side { transform: scale(calc(.91 + var(--open) * .18)); }
+.answered .bloom { width: min(90%, 280px); margin-top: 0; }
+.ask, .reply-title {
+  font: 500 clamp(34px, 10.8vw, 50px)/1.02 var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.ask em { color: var(--rose); font-weight: 500; }
+.ask.long { font-size: clamp(28px, 8vw, 36px); line-height: 1.09; }
+.hint {
+  margin-top: 13px;
+  font-size: clamp(13px, 3.65vw, 15px);
+  color: var(--muted);
+  text-wrap: balance;
 }
 
-.yes {
-  min-height: 54px;
-  padding: 0 34px;
+/* «Тийм», «Үгүй» */
+.actions {
+  position: relative;
+  margin: clamp(18px, 3.4svh, 30px) auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 5%;
+}
+.yes, .no {
   border-radius: 999px;
-  background: var(--rose);
-  color: #fff;
   font-weight: 600;
-  font-size: calc(17px + var(--grow, 0) * 2.2px);
-  letter-spacing: .01em;
-  box-shadow: 0 10px 26px rgba(217, 86, 111, .3);
-  transform: scale(calc(1 + var(--grow, 0) * .07));
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .2s ease, font-size .35s ease;
+}
+.yes {
+  display: inline-flex;
+  gap: .45em;
+  align-items: center;
+  justify-content: center;
+  width: 55%;
+  min-height: 60px;
+  background: var(--button);
+  color: #fff;
+  font-size: 21px;
+  box-shadow: inset 0 2px 2px #ffffff36, 0 9px 20px -3px #d91f5357;
+  transform: scale(calc(1 + var(--grow, 0) * .04));
+  transition: transform .32s ease-out;
   position: relative;
 }
 .yes:hover { background: var(--rose-dk); }
-/* Зүрх цохилох бөгж — «туг-туг». Товчны өөрийн transform-д хүрэхгүй. */
 .yes::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 0 2px var(--rose);
-  opacity: 0;
-  pointer-events: none;
-  animation: beat 2.4s ease-out infinite;
+  width: 19px;
+  height: 17px;
+  background: #fff;
+  clip-path: path("M9.5 17C8 15 0 10 0 5A5 5 0 0 1 9.5 3A5 5 0 0 1 19 5C19 10 11 15 9.5 17Z");
+  animation: beat 2.5s ease-in-out infinite;
 }
 @keyframes beat {
-  0%   { transform: scale(1);    opacity: .55; }
-  12%  { transform: scale(1.12); opacity: 0; }
-  20%  { transform: scale(1);    opacity: .5; }
-  34%  { transform: scale(1.18); opacity: 0; }
-  100% { transform: scale(1.18); opacity: 0; }
+  0%, 26%, 100% { transform: scale(1); }
+  9% { transform: scale(1.22); }
+  16% { transform: scale(1.04); }
+  21% { transform: scale(1.14); }
 }
-
 .no {
-  min-height: 46px;
-  padding: 0 22px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  background: var(--card);
-  transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
-  will-change: transform;
+  position: relative;
+  min-height: 54px;
+  width: 34%;
+  border: 1.5px solid #e2a5aa;
+  color: #893348;
+  background: #fff9f7;
+  font-size: 17px;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
-.no:hover { border-color: #DFD2C6; }
+.no:hover { border-color: var(--rose); }
 .no.gone { display: none; }
-
-.no-note {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 0 6px;
+.no-note { width: 100%; font-size: 14px; color: var(--muted); }
+@media (max-height: 630px) {
+  .card { padding-block: 20px 24px; }
+  .bloom { max-height: 30svh; margin-block: 6px; }
+  .ask { font-size: clamp(32px, 9vw, 38px); }
+  .yes { min-height: 54px; }
+  .hint { margin-top: 8px; }
 }
-.no-note[hidden] { display: none; }
-
-.dodges {
-  position: absolute;
-  top: 14px; right: 14px;
-  font-size: 12px;
-  letter-spacing: .06em;
-  color: var(--muted);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px 10px;
-}
-.dodges[hidden] { display: none; }
 
 /* ── Хариу дэлгэц ── */
 .reply { display: none; }
@@ -230,10 +225,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .reply-title {
-  font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(28px, 7.5vw, 36px);
   color: var(--rose);
+  line-height: 1.1;
 }
 .reply-title:focus { outline: none; }
 .reply-photo {
@@ -245,7 +239,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: var(--paper);
 }
 .reply-photo.missing { display: none; }
-.reply p { margin-top: 12px; }
+.reply p { margin-top: 10px; }
+#replyLines { color: var(--muted); text-wrap: balance; }
+.sign:empty { display: none; }
 .sign {
   margin-top: 18px;
   font-family: var(--font-display);
@@ -263,23 +259,21 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 
 /* ── Өдөр, цаг сонгох ── */
-.when {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
+.when { margin-top: 24px; }
 .when .when-q {
-  margin: 0 0 9px;
-  font-size: 13px;
-  letter-spacing: .04em;
-  color: var(--muted);
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
+#days, #times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#days .chip, #times .chip { padding-inline: 2px; font-size: 15px; }
+#days .chip:last-child:nth-child(3n + 1) { grid-column: 2; }
 .when .chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 .chip {
   min-height: 48px;
@@ -287,11 +281,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   padding: 5px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--card);
-  line-height: 1.25;
+  background: #fff;
+  line-height: 1.35;
+  box-shadow: 0 3px 8px #a44c5110;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
-.chip:hover { border-color: #DFD2C6; }
+.chip:hover { border-color: var(--rose); }
 .chip small {
   display: block;
   font-size: 12px;
@@ -300,7 +295,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .chip[aria-pressed="true"] {
   border-color: var(--rose-dk);
-  background: var(--rose-dk);
+  background: var(--button);
+  box-shadow: 0 5px 12px #ce324331;
   color: #fff;
   font-weight: 600;
 }
@@ -332,7 +328,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .when-actions .send {
   min-height: 54px;
   font-size: 16px;
-  background: var(--rose);
+  background: var(--button);
   color: #fff;
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(217, 86, 111, .26);
@@ -406,16 +402,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 body.has-song { padding-bottom: 290px; }
 body.has-song.song-small { padding-bottom: 96px; }
 
-/* Кредит */
+/* Доод холбоосууд */
 .credit {
-  margin-top: 14px;
-  font-size: 12px;
-  letter-spacing: .08em;
-  color: var(--muted);
-  opacity: .8;
+  position: relative;
+  margin-top: 8px;
+  color: #78364a;
+  font-size: 13px;
+  text-align: center;
 }
-.credit a { display: inline-block; padding: 10px 12px; text-decoration: none; }
-.credit a:hover, .credit a:focus-visible { color: var(--rose-dk); }
+.credit a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: inherit; text-decoration: none; }
+.credit a:last-child { font-weight: 600; }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
 
 [hidden] { display: none !important; }
 
@@ -424,6 +421,7 @@ body.has-song.song-small { padding-bottom: 96px; }
   position: fixed;
   top: 100%;
   font-size: 22px;
+  color: var(--rose);
   pointer-events: none;
   animation: float 3.2s ease-in forwards;
 }
@@ -449,7 +447,7 @@ body.has-song.song-small { padding-bottom: 96px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .no { position: static !important; transform: none !important; }
-  .drift { display: none; }
+  .drift, .heart, .mini-heart { display: none; }
 }
 </style>
 <link rel="stylesheet" href="assets/music.css"><script src="assets/music.js"></script></head>
@@ -459,20 +457,131 @@ body.has-song.song-small { padding-bottom: 96px; }
 <div class="drift" id="drift" aria-hidden="true"></div>
 
 <main class="card" id="card">
-  <span class="dodges" id="dodges" hidden aria-live="polite"></span>
+  <div class="dedication">
+    <span class="dodges" id="dodges" hidden aria-live="polite"></span>
+    <p class="eyebrow" id="eyebrow">Жижиг асуулт</p>
+  </div>
+
+  <!-- Баглааны иш, навч, цэцгийг нэг зургаар давтан ашиглана. -->
+  <svg class="bloom" id="bloom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244" aria-hidden="true">
+    <defs>
+      <linearGradient id="leaf" x2=".85" y2="1">
+        <stop stop-color="#9fb482"/><stop offset="1" stop-color="#377769"/>
+      </linearGradient>
+      <linearGradient id="rose" x2=".25" y2="1">
+        <stop stop-color="#ffabb1"/><stop offset=".42" stop-color="#ff647b"/><stop offset="1" stop-color="#b61248"/>
+      </linearGradient>
+      <linearGradient id="berry" x2=".35" y2="1">
+        <stop stop-color="#ff7280"/><stop offset=".5" stop-color="#ef3155"/><stop offset="1" stop-color="#980838"/>
+      </linearGradient>
+      <linearGradient id="peach" x2=".4" y2="1">
+        <stop stop-color="#ffe2bc"/><stop offset=".54" stop-color="#ff9e82"/><stop offset="1" stop-color="#ed5155"/>
+      </linearGradient>
+      <linearGradient id="silk" x2=".9" y2=".45">
+        <stop stop-color="#b91b42"/><stop offset=".42" stop-color="#ff7181"/><stop offset=".76" stop-color="#ec3858"/><stop offset="1" stop-color="#a81339"/>
+      </linearGradient>
+      <g id="blade">
+        <path d="M0 0 Q-23-24 1-64 Q24-26 0 0" fill="url(#leaf)"/>
+        <path d="M0 0 Q13-27 1-64 Q24-26 0 0" fill="#276858" opacity=".45"/>
+        <path d="M0 0 Q-3-26 1-53" fill="none" stroke="#c9d89e" stroke-width="1"/>
+      </g>
+      <g id="bud">
+        <path d="M0 2Q-18-10-9-25Q-5-27 0-24Q7-31 10-22Q15-6 0 2" fill="url(#rose)"/>
+        <path d="M-9-23Q1-21 3-5Q5-21-9-23" fill="#ffc8ae"/>
+        <path d="M0 4Q-11-1-13-14Q-5-9 0-3Q3-12 12-16Q10-3 0 4" fill="url(#leaf)"/>
+      </g>
+      <g id="sprig">
+        <path d="M0 0Q-13-38 4-76M-5-32L-20-56M-6-40L13-58M-2-57L-10-73" fill="none" stroke="#94a06c" stroke-width="1.5"/>
+        <g fill="#ffcf85" stroke="#fff9ed" stroke-width="3">
+          <circle cx="-21" cy="-58" r="4"/><circle cx="14" cy="-60" r="4"/>
+          <circle cx="-11" cy="-73" r="4.5"/><circle cx="5" cy="-78" r="5"/>
+        </g>
+      </g>
+      <g id="lobe">
+        <path d="M0 4C-8-5-38-29-31-53C-27-68-14-70-4-65C4-74 29-69 31-52C35-30 14-7 0 4"/>
+        <path d="M-4-65C-23-66-36-55-26-33Q-34-64-4-65M-3-3Q-22-31-16-49Q-16-28-3-3M5-7Q24-38 20-54Q29-41 5-7" fill="#fff5dd" opacity=".4"/>
+        <path d="M0 0Q-13-20-10-40L0-12L10-47Q10-19 0 0" fill="#d11c46" opacity=".2"/>
+      </g>
+      <g id="petals">
+        <use class="petal" href="#lobe"/>
+        <use class="petal" href="#lobe" transform="rotate(60)"/>
+        <use class="petal" href="#lobe" transform="rotate(120)"/>
+        <use class="petal" href="#lobe" transform="rotate(180)"/>
+        <use class="petal" href="#lobe" transform="rotate(240)"/>
+        <use class="petal" href="#lobe" transform="rotate(300)"/>
+      </g>
+      <g id="pollen">
+        <circle r="19" fill="#ac203f"/>
+        <circle r="18" fill="none" stroke="#ffdc86" stroke-width="8" stroke-dasharray="1 8.42" stroke-linecap="round"/>
+        <circle r="12" fill="#ffad45"/>
+        <circle r="8" fill="#ffdb70"/><circle cx="-3" cy="-3" r="3" fill="#fff3b0"/>
+      </g>
+      <g id="floret">
+        <use href="#petals"/><use href="#petals" transform="rotate(30) scale(.68)"/><use href="#pollen"/>
+      </g>
+      <path id="spark" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#e5a553"/>
+      <path id="love" d="M0 8C-22-5-6-15 0-6C6-15 22-5 0 8" fill="url(#rose)"/>
+    </defs>
+
+    <g stroke="#57836a" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M131 226Q218 142 249 67M182 226Q106 141 69 84"/>
+      <path d="M150 231Q172 137 156 83M166 230Q155 176 93 119M144 226Q190 137 227 117"/>
+    </g>
+    <use href="#blade" transform="translate(111 99) rotate(-18) scale(1.2)"/>
+    <use href="#blade" transform="translate(205 103) rotate(15) scale(1.3)"/>
+    <use href="#sprig" transform="translate(120 104) rotate(-29) scale(.9)"/>
+    <use href="#sprig" transform="translate(190 90) rotate(32)"/>
+    <use href="#bud" transform="translate(70 86) rotate(-40)"/>
+    <use href="#bud" transform="translate(248 69) rotate(26)"/>
+    <use href="#blade" transform="translate(94 137) rotate(-56) scale(1.32)"/>
+    <use href="#blade" transform="translate(235 133) rotate(46) scale(1.24)"/>
+    <use href="#sprig" transform="translate(97 152) rotate(-76)"/>
+    <use href="#sprig" transform="translate(232 138) rotate(79) scale(.85)"/>
+    <use href="#blade" transform="translate(127 159) rotate(-83) scale(1.45)"/>
+    <use href="#blade" transform="translate(196 162) rotate(78) scale(1.5)"/>
+    <use href="#blade" transform="translate(149 183) rotate(-68) scale(1.2)"/>
+    <use href="#blade" transform="translate(178 177) rotate(82) scale(1.3)"/>
+    <use href="#blade" transform="translate(152 186) rotate(-26) scale(1.1)"/>
+    <use href="#blade" transform="translate(168 183) rotate(25) scale(1.25)"/>
+
+    <use href="#blade" transform="translate(161 183) rotate(7) scale(.95)"/>
+    <use href="#blade" transform="translate(157 185) rotate(-57) scale(1.05)"/>
+    <use href="#blade" transform="translate(164 181) rotate(54) scale(1.1)"/>
+    <g transform="translate(81 115) rotate(-17) scale(.62)" fill="url(#peach)">
+      <use class="side" href="#floret"/>
+    </g>
+    <g transform="translate(238 109) rotate(19) scale(.65)" fill="url(#berry)">
+      <use class="side" href="#floret"/>
+    </g>
+    <use href="#sprig" transform="translate(152 181) rotate(-43) scale(.65)"/>
+    <use href="#sprig" transform="translate(171 179) rotate(46) scale(.68)"/>
+    <g transform="translate(158 84) rotate(8)">
+      <use class="outer" href="#petals" fill="url(#berry)"/>
+      <g transform="rotate(30) scale(.75)">
+        <use class="inner" href="#petals" fill="url(#rose)"/>
+      </g>
+      <use href="#pollen" transform="scale(.86)"/>
+    </g>
+
+    <!-- Торгон тууз -->
+    <g fill="url(#silk)">
+      <path d="M158 184C146 228 107 191 76 224L99 220L99 232C115 208 151 237 161 190"/>
+      <path d="M159 187C175 227 211 189 241 218L222 215L223 228C200 207 174 236 159 187"/>
+      <path d="M161 190C123 140 94 176 114 190Q131 202 161 190M158 190C193 140 230 171 209 187Q191 200 158 190"/>
+      <path d="M156 189Q114 167 114 183Q119 195 156 189M164 189Q202 163 209 180Q207 192 164 189" fill="#a81b3f"/>
+      <rect x="151" y="179" width="18" height="19" rx="6" transform="rotate(-8 160 188)"/>
+    </g>
+    <use href="#love" transform="translate(44 36) rotate(-22) scale(.78)"/>
+    <use href="#love" transform="translate(281 63) rotate(19) scale(.55)"/>
+    <use href="#love" transform="translate(263 187) rotate(11) scale(.85)"/>
+    <use href="#spark" x="23" y="72"/><use href="#spark" x="287" y="28"/>
+    <use href="#spark" x="58" y="186"/><use href="#spark" x="294" y="157"/>
+    <use href="#spark" transform="translate(113 10) scale(.6)"/>
+  </svg>
 
   <div class="ask-screen" id="askScreen">
-    <p class="eyebrow" id="eyebrow">Жижиг асуулт</p>
     <h1 class="ask" id="ask"></h1>
     <p class="hint" id="hint" aria-live="polite"></p>
-
-    <!-- Цэцэг: дэлгэрэлт нь --open хувьсагчаар. Зураг татдаггүй, бүгд SVG. -->
-    <svg class="bloom" id="bloom" viewBox="0 0 120 120" aria-hidden="true">
-      <path class="stem" d="M60 62 C58 84 58 96 60 112" fill="none" stroke="#7A9A6B" stroke-width="3" stroke-linecap="round"/>
-      <path d="M60 86 C50 80 42 82 38 88 C46 94 55 92 60 86Z" fill="#8FAE80"/>
-      <g id="petals"></g>
-      <circle class="core" cx="60" cy="60" r="13" fill="#F0C64E"/>
-    </svg>
 
     <div class="actions">
       <button class="yes" id="yes" type="button"></button>
@@ -524,7 +633,7 @@ body.has-song.song-small { padding-bottom: 96px; }
 </aside>
 
 <footer class="credit">
-  <a href="https://ghostshdee.github.io/" target="_blank" rel="noopener">Бүтээсэн: DOKAY.</a> · <a href="make.html">Өөрийнхөөрөө хийх →</a>
+  <a href="https://ghostshdee.github.io/" target="_blank" rel="noopener">Докай</a> · <a href="make.html">Өөрийнхөөрөө хийх →</a>
 </footer>
 
 <script>
@@ -544,7 +653,7 @@ const CONFIG = {
     'Зөв хариулт нь ганцхан байгаа.',
     'Тэр товч тоглоом хийж байна.',
     'Цэцэг дэлгэрч эхэллээ…',
-    'Үгүй товч ядраад ирлээ.',
+    '«Үгүй» товч ядраад ирлээ.',
     'Барьж чадвал баяр хүргэе.',
     'За, шийдвэрээ гаргах цаг боллоо.'
   ],
@@ -554,7 +663,7 @@ const CONFIG = {
 
   /* Хэдэн удаа зугтсаны дараа «Үгүй» товч алга болох вэ */
   dodgeLimit: 6,
-  noGoneNote: 'Үгүй гэх боломж дууслаа 😘',
+  noGoneNote: '«Үгүй» гэх боломж дууслаа 😘',
 
   /* «Тийм» дарсны дараа гарах хэсэг */
   reply: {
@@ -562,7 +671,7 @@ const CONFIG = {
 
     /* Мөр бүр тусдаа догол мөр болно */
     lines: [
-      'Би чамайг явна гэдгийг мэдсэн юмаа.',
+      'Чамайг зөвшөөрнө гэж мэдсэн юм аа.',
       'Одоо ганцхан зүйл үлдлээ — хэзээ болзох вэ?'
     ],
 
@@ -618,7 +727,7 @@ const CONFIG = {
 
     /* Messenger нэр (m.me/<энэ>). Байвал хуулсны дараа «Messenger нээх →» холбоос гарна. */
     messenger: '',
-    messengerLabel: 'Messenger нээх →',
+    messengerLabel: 'Мессенжер нээх →',
 
     sendLabel: '💬 Мессеж илгээх',
     copyLabel: '📋 Чатанд хуулах',
@@ -674,17 +783,6 @@ function readGift() {
   C.when.enabled = G.when;
 })(CONFIG, readGift());
 
-/* ── Цэцгийн дэлбээ үүсгэх ── */
-const petals = document.getElementById('petals');
-for (let i = 0; i < 6; i++) {
-  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p.setAttribute('class', 'petal');
-  p.setAttribute('d', 'M60 60 C48 40 50 20 60 10 C70 20 72 40 60 60Z');
-  p.setAttribute('fill', i % 2 ? '#F2A6B6' : '#E98DA2');
-  p.style.setProperty('--a', `${i * 60}deg`);
-  petals.appendChild(p);
-}
-
 /* ── Текстийг CONFIG-оос ── */
 const card = document.getElementById('card');
 const askEl = document.getElementById('ask');
@@ -708,10 +806,10 @@ hintEl.textContent = CONFIG.hints[0];
 yesBtn.textContent = CONFIG.yes;
 noBtn.textContent = CONFIG.no;
 document.title = askEl.textContent;
+askEl.classList.toggle('long', askEl.textContent.length > 52);
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let dodges = 0;
-let home = null;   /* «Үгүй» товчны анхны байрлал */
 
 function bloomTo(value) {
   bloom.style.setProperty('--open', String(Math.min(1, value)));
@@ -724,7 +822,7 @@ for (let i = 0; i < 8; i++) {
   const p = document.createElement('span');
   p.className = 'drift-petal';
   const d = 14 + Math.random() * 10;   /* 14–24 сек */
-  p.style.setProperty('--x', `${(i * 12.5 + Math.random() * 8).toFixed(1)}vw`);
+  p.style.setProperty('--x', `${(i % 2 ? 92 : 1) + Math.random() * 6}vw`);
   p.style.setProperty('--s', `${Math.round(10 + Math.random() * 10)}px`);
   p.style.setProperty('--d', `${d.toFixed(1)}s`);
   p.style.setProperty('--delay', `${(-Math.random() * d).toFixed(1)}s`);   /* эхнээсээ тархсан */
@@ -734,7 +832,7 @@ for (let i = 0; i < 8; i++) {
 
 /* Цэцэг дэлгэрэхэд дээш хөөрөх жижиг зүрх (.heart биш) */
 function riseHearts(n) {
-  if (reduceMotion) return;
+  if (motion.matches) return;
   const r = bloom.getBoundingClientRect();
   for (let i = 0; i < n; i++) {
     const h = document.createElement('span');
@@ -760,7 +858,8 @@ function dodge() {
 
   /* Тийм товч томорч, цэцэг дэлгэрнэ */
   card.style.setProperty('--grow', String(Math.min(dodges, 5)));
-  bloomTo(0.18 + dodges * 0.16);
+  /* Сүүлчийн дэлбээг «Тийм» дарахад нээнэ. */
+  bloomTo(Math.min(.8, .18 + dodges * .14));
   riseHearts(3);
 
   if (dodges >= CONFIG.dodgeLimit) {
@@ -771,31 +870,27 @@ function dodge() {
     return;
   }
 
-  if (reduceMotion) return;   /* хөдөлгөөн багасгасан бол товч байрандаа үлдэнэ */
+  if (motion.matches) return;
 
-  /* Анхны байрлалыг нэг удаа хэмжинэ — дараа нь түүнээс тооцно */
-  if (!home) {
-    const r = noBtn.getBoundingClientRect();
-    home = { left: r.left, top: r.top, w: r.width, h: r.height };
-  }
-
-  /* Дэлгэцээс ГАРАХГҮЙ санамсаргүй байрлал. Хязгаарыг анхны байрлалаас тооцно —
-     эс бөгөөс жижиг дэлгэцэнд товч хальж, хүн дарж чадахгүй болно. */
+  /* Товч шилжсэн ч эхлэх цэгийг мөрийн одоогийн байрлалаас хэмжинэ. */
+  const row = noBtn.offsetParent.getBoundingClientRect();
+  const x = row.left + noBtn.offsetLeft;
+  const y = row.top + noBtn.offsetTop;
   const pad = 8;
-  const minX = pad - home.left;
-  const maxX = window.innerWidth - pad - home.w - home.left;
-  const minY = pad - home.top;
-  const maxY = window.innerHeight - pad - home.h - home.top;
-  const pick = (lo, hi) => (hi <= lo ? 0 : lo + Math.random() * (hi - lo));
-
-  noBtn.style.position = 'relative';
-  noBtn.style.transform = `translate(${pick(minX, maxX).toFixed(0)}px, ${pick(minY, maxY).toFixed(0)}px)`;
+  const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+  const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+  const yes = yesBtn.getBoundingClientRect();
+  const above = yes.top - noBtn.offsetHeight - 18;
+  const below = yes.bottom + 18;
+  const pick = (lo, hi) => lo + Math.random() * Math.max(0, hi - lo);
+  const targetY = above >= pad ? pick(pad, Math.min(maxY, above)) : pick(Math.min(below, maxY), maxY);
+  noBtn.style.transform = `translate(${Math.round(pick(pad, maxX) - x)}px, ${Math.round(targetY - y)}px)`;
 }
 
 /* Хулгана ойртоход, хуруу хүрэхэд, дарахад — бүгдэд зугтана */
-noBtn.addEventListener('pointerenter', dodge);
+noBtn.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') dodge(); });
 noBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); dodge(); });
-noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+noBtn.addEventListener('click', (e) => { e.preventDefault(); if (!e.detail) dodge(); });
 /* Гар ашигладаг хүнд ч шударга — Enter/Space дарвал мөн зугтана */
 noBtn.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dodge(); }
@@ -803,11 +898,11 @@ noBtn.addEventListener('keydown', (e) => {
 
 /* ── «Тийм» ── */
 function hearts() {
-  if (reduceMotion) return;
+  if (motion.matches) return;
   for (let i = 0; i < 14; i++) {
     const h = document.createElement('span');
     h.className = 'heart';
-    h.textContent = ['🌸', '💗', '🌷', '💐'][i % 4];
+    h.textContent = ['♥', '✦', '♡', '❀'][i % 4];
     h.style.left = `${Math.random() * 92 + 2}vw`;
     h.style.animationDelay = `${Math.random() * 0.9}s`;
     h.style.setProperty('--spin', `${Math.random() * 90 - 45}deg`);
@@ -851,6 +946,7 @@ function showReply() {
   }
 
   document.getElementById('sign').textContent = r.signature;
+  bloomTo(1);
   card.classList.add('answered');
   dodgeChip.hidden = true;
   /* Анхаарлыг дээд гарчиг руу — «Дахин асуух» руу шилжүүлбэл хуудас доош үсэрч,
@@ -1083,9 +1179,7 @@ document.getElementById('again').addEventListener('click', () => {
   bloomTo(0.18);
   hintEl.textContent = CONFIG.hints[0];
   noBtn.classList.remove('gone');
-  noBtn.style.position = '';
   noBtn.style.transform = '';
-  home = null;
   noNote.hidden = true;
   dodgeChip.hidden = true;
   pickedDay = null;
