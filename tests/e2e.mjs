@@ -279,7 +279,94 @@ try {
   check('9c reduce-motion: Тийм-iin pulse zogsono', pulseNormal === 'beat' && pulseReduced === 'none',
     pulseNormal + ' → ' + pulseReduced);
 
-  check('10 console tseverhen', errs.length === 0, errs.join(' | '));
+  // 10. Урилга үүсгэгчээс авсан холбоос бүрийг нээж, харагдах бичвэрийг шалгана.
+  async function visit(url) {
+    const result = await rpc(w, 'Page.navigate', {url});
+    if (result.errorText) throw new Error(result.errorText);
+    for (let i = 0; i < 100; i++) {
+      await s(50);
+      if (await ev(w, `location.href === ${JSON.stringify(url)} && document.readyState !== 'loading'`)) return;
+    }
+    throw new Error('Хуудас нээгдсэнгүй ' + new URL(url).pathname);
+  }
+  const steps = {
+    index: ['#yes'], envelope: ['#openBtn'], stars: ['#open'], ticket: ['#open'],
+    scratch: ['#openBtn', '#skipBtn'], cafe: [], glow: [],
+    neon: ['[data-color]', '[data-number]'],
+    cyber: Array(3).fill(['.option', '#next']).flat()
+  };
+  await rpc(w,'Emulation.setDeviceMetricsOverride',{width:320,height:760,deviceScaleFactor:2,mobile:true});
+  await visit(new URL('make.html', U).href);
+  const links = await ev(w, `(() => {
+    const get = id => document.getElementById(id);
+    get('ask').value = 'Хамт *алхах* уу?';
+    get('yt').value = '';
+    get('ph').value = '99112233';
+    get('ms').value = 'dokay.test';
+    const links = [];
+    for (const radio of document.querySelectorAll('[name=style]')) {
+      radio.click();
+      const style = radio.value.split('.')[0];
+      const game = ['cafe','cyber','glow','neon'].includes(style);
+      for (const long of game ? [false, true] : [false]) {
+        const to = get('to').value = long ? 'Ө'.repeat(20) : 'Номин';
+        const from = get('from').value = long ? 'Ш'.repeat(20) : 'Тэмүүлэн';
+        get('when').checked = !long;
+        get('form').requestSubmit();
+        if (get('result').hidden || !get('ask').offsetWidth || !get('when').offsetWidth)
+          throw new Error(style + ' асуулт, сонголт эсвэл холбоос алга');
+        links.push({style, game, long, to, from, url:get('link').textContent});
+      }
+    }
+    // Ижил хуудасны зөвхөн нэр өөрчлөгдвөл хөтөч хуудсыг дахин ачаалахгүй.
+    return links.sort((a, b) => a.long - b.long);
+  })()`);
+  check('Бүх загвар санал болгосон', Object.keys(steps).every(key => links.some(link => link.style === key)));
+  for (const {style, game, long, to, from, url} of links) {
+    const label = style + (long ? ' урт нэр' : '');
+    check(label + ' холбоос', new URL(url).pathname.endsWith('/' + style + '.html') && url.includes('#d='));
+    await visit(url);
+    const view = await ev(w, `(async () => {
+      let text = '', fits = true;
+      function read() {
+        text += ' ' + document.body.innerText;
+        fits &&= document.documentElement.scrollWidth <= innerWidth;
+      }
+      read();
+      for (const selector of ${JSON.stringify(steps[style])}) {
+        document.querySelector(selector).click();
+        await new Promise(resolve => setTimeout(resolve, 50));
+        read();
+      }
+      return {text:text.toLowerCase().replace(/\\s+/g, ' '), fits};
+    })()`);
+    check(label + ' хоёр нэр', view.text.includes(to.toLowerCase()) && view.text.includes(from.toLowerCase())
+      && !/сараа|батаа/.test(view.text));
+    check(label + ' асуулт', view.text.includes('хамт алхах уу?'));
+    if (!game) continue;
+    check(label + ' өргөн ба холбоо', view.fits && await ev(w,
+      "CONFIG.phone === '99112233' && CONFIG.messenger === 'dokay.test' && !document.getElementById('song')"));
+    await ev(w, "document.getElementById('yes').click()");
+    check(label + ' өдөр, цаг, газар', await ev(w, `(() => {
+      const names = document.getElementById('includeNames');
+      if (names) {
+        names.click();
+        const poster = document.getElementById('poster');
+        if (!poster.innerText.includes(CONFIG.from) || !poster.innerText.includes(CONFIG.to)
+          || poster.querySelector('.bottom').getBoundingClientRect().bottom > poster.getBoundingClientRect().bottom) return false;
+      }
+      const fields = [...document.querySelectorAll('#when select')].filter(el => el.offsetWidth);
+      if (fields.length !== ${long ? 0 : 3}) return false;
+      for (const field of fields) {
+        field.value = [...field.options].find(o => o.value && !o.disabled).value;
+        field.dispatchEvent(new Event('change'));
+      }
+      const message = document.getElementById('message').innerText;
+      return message.includes(CONFIG.to) && message.includes(CONFIG.from) && fields.every(f => message.includes(f.value))
+        && !document.getElementById('send').disabled && document.documentElement.scrollWidth <= innerWidth;
+    })()`));
+  }
+  check('11 console tseverhen', errs.length === 0, errs.join(' | '));
   w.close();
 } catch (e) { fail.push('CRASH ' + e.message); }
 finally { c.kill(); }

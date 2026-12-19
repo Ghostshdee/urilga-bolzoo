@@ -1,23 +1,127 @@
-/* Бүх хэв маягийн дууны тохиргоо, харагдац, удирдлага. */
+/* Урилгын өгөгдөл, хариу болон дууны нийтлэг удирдлага. */
 (() => {
   'use strict';
+  const clean = (value, length) => typeof value === 'string' ? value.replace(/[<>"'`&]/g, '').trim().slice(0, length) : '';
   function readGift() {
     const match = location.hash.match(/[#&]d=([A-Za-z0-9_-]{1,2000})/);
     if (!match) return null;
     try {
       const raw = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(match[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-      const clean = (value, length) => typeof value === 'string' ? value.replace(/[<>"'`&]/g, '').trim().slice(0, length) : '';
       return { to: clean(raw.to, 24), from: clean(raw.from, 24), ask: clean(raw.ask, 120),
         yt: typeof raw.yt === 'string' && /^[\w-]{11}$/.test(raw.yt) ? raw.yt : '',
         t: Number.isInteger(raw.t) && raw.t >= 0 && raw.t <= 36000 ? raw.t : 0,
         dk: raw.dk === 'corner' ? 'corner' : 'inline', vid: raw.vid !== 0,
         ph: /^\+?[0-9]{6,15}$/.test(raw.ph) ? raw.ph : '',
-        ms: /^[A-Za-z0-9.]{1,50}$/.test(raw.ms) ? raw.ms : '', when: raw.when !== 0 };
+        ms: typeof raw.ms === 'string' && /^[A-Za-z0-9.]{1,50}$/.test(raw.ms) ? raw.ms : '', when: raw.when !== 0 };
     } catch (_) { return null; }
   }
   const gift = readGift();
+  const byId = id => document.getElementById(id);
+
+  function renderAsk(element, text) {
+    element.replaceChildren();
+    text.split(/\*([^*]+)\*/).forEach((part, i) => {
+      if (i % 2) {
+        const em = document.createElement('em');
+        em.textContent = part;
+        element.append(em);
+      } else element.append(part);
+    });
+  }
+
+  /* Тоглоомтой дөрвөн загварын хариу. Дахин эхлэхэд өмнөх сонголтыг хадгалахгүй. */
+  function prepareReply(config, text, accepted = false) {
+    const message = byId('message'), copy = byId('copy'), send = byId('send');
+    const when = byId('when'), heading = byId('replyHeading');
+    when.replaceChildren();
+    when.hidden = !accepted || !config.when;
+    function update(details) {
+      message.hidden = copy.disabled = send.disabled = details === null;
+      message.textContent = details === null ? '' : text + details + ' — ' + config.to;
+      if (heading) heading.textContent = details === null ? 'Хэзээ, хаана уулзах вэ?' : 'Хариу бэлэн боллоо';
+      byId('status').textContent = heading && details !== null ? 'Одоогоор хариу илгээгдээгүй.' : '';
+      send.textContent = '💬 Мессеж илгээх';
+      const link = send.parentElement.querySelector('.reply-messenger');
+      if (link) link.hidden = true;
+    }
+    if (when.hidden) { update(''); return; }
+
+    function field(id, label) {
+      const select = document.createElement('select');
+      select.id = id;
+      select.setAttribute('aria-label', label);
+      select.add(new Option(label, ''));
+      when.append(select);
+      return select;
+    }
+    const day = field('days', 'Өдрөө сонгоорой');
+    const time = field('times', 'Цагаа сонгоорой');
+    const place = field('places', 'Газраа сонгоорой');
+    const times = ['12:00', '14:00', '17:00', '19:00', '20:00'];
+    const weekdays = ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'];
+    const now = new Date();
+    const cutoff = now.getHours() * 60 + now.getMinutes() + 30;
+    const late = t => {
+      const [hour, minute] = t.split(':').map(Number);
+      return hour * 60 + minute < cutoff;
+    };
+    let today = '';
+    for (let i = 0; i < 7; i++) {
+      if (!i && times.every(late)) continue;
+      const date = new Date(now);
+      date.setDate(date.getDate() + i);
+      const label = i === 0 ? 'Өнөөдөр' : i === 1 ? 'Маргааш' : weekdays[date.getDay()] + ' гараг';
+      const value = label + ', ' + (date.getMonth() + 1) + '-р сарын ' + date.getDate();
+      if (!i) today = value;
+      day.add(new Option(value, value));
+    }
+    for (const t of times) time.add(new Option(t, t));
+    for (const [label, value] of [['Кино','кино үзэхээр'], ['Кофе','кофе уухаар'], ['Оройн хоол','оройн хоол идэхээр'], ['Алхах','алхахаар']]) {
+      place.add(new Option(label, value));
+    }
+    function refresh() {
+      for (const option of time.options) {
+        option.disabled = !!option.value && !!day.value && day.value === today && late(option.value);
+      }
+      if (time.selectedOptions[0]?.disabled) time.value = '';
+      update(day.value && time.value && place.value
+        ? ' ' + day.value + ', ' + time.value + ' цагт ' + place.value + ' уулзъя.' : null);
+    }
+    day.onchange = time.onchange = place.onchange = refresh;
+    refresh();
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try { return document.execCommand('copy'); } catch (_) { return false; }
+    finally { field.remove(); }
+  }
+
+  function showMessenger(button, messenger) {
+    if (!/^[A-Za-z0-9.]{1,50}$/.test(messenger || '')) return;
+    let link = button.parentElement.querySelector('.reply-messenger');
+    if (!link) {
+      link = document.createElement('a');
+      link.className = 'reply-messenger';
+      button.parentElement.append(link);
+    }
+    link.href = 'https://m.me/' + messenger;
+    link.textContent = 'Мессенжер нээх →';
+    link.hidden = false;
+  }
+
   window.InvitationMusic = {
-    readGift,
+    readGift, renderAsk, prepareReply,
+    async copyReply(messenger) {
+      const ok = await copyText(byId('message').textContent);
+      byId('status').textContent = ok ? 'Хуулагдлаа. Чатандаа буулгаад илгээгээрэй.' : 'Хуулж чадсангүй. Дээрх хариуг удаан дарж сонгоод хуулна уу.';
+      if (ok) showMessenger(byId('send'), messenger);
+    },
     async sendReply(text, phone, messenger, button) {
       if (/^\+?[0-9]{6,15}$/.test(phone || '')) {
         location.href = 'sms:' + phone + '?&body=' + encodeURIComponent(text); return;
@@ -26,25 +130,27 @@
         try { await navigator.share({ text }); return; }
         catch (error) { if (error && error.name === 'AbortError') return; }
       }
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
-        const field = document.createElement('textarea'); field.value = text;
-        field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.append(field); field.select();
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        field.remove();
-      }
+      const ok = await copyText(text);
       button.textContent = ok ? 'Хуулагдлаа ✓ — чатандаа буулгаарай' : 'Хуулж чадсангүй — хариугаа гараар сонгоорой';
-      if (ok && /^[A-Za-z0-9.]{1,50}$/.test(messenger || '')) {
-        let link = button.parentElement.querySelector('.reply-messenger');
-        if (!link) { link = document.createElement('a'); link.className = 'reply-messenger'; button.parentElement.append(link); }
-        link.href = 'https://m.me/' + messenger; link.textContent = 'Messenger нээх →';
-        link.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:12px;color:inherit';
-      }
+      if (ok) showMessenger(button, messenger);
     },
     applyGift(config) {
-      if (!gift) return;
-      for (const key of ['to', 'from', 'ask']) if (gift[key]) config[key] = gift[key];
+      /* Нээлттэй загварт өөр урилгын холбоос оруулахад зөвхөн хэш солигдож болно. */
+      window.addEventListener?.('hashchange', () => {
+        if (gift || readGift()) location.reload();
+      });
+      if (!gift) {
+        const query = new URLSearchParams(location.search);
+        const to = clean(query.get('n1'), 24), from = clean(query.get('n2'), 24);
+        if (to || from) {
+          config.to = to || 'Чи';
+          config.from = from || 'Нууц хүн';
+        }
+        return;
+      }
+      config.to = gift.to || 'Чи';
+      config.from = gift.from || 'Нууц хүн';
+      if (gift.ask) config.ask = gift.ask;
       config.phone = gift.ph;
       config.messenger = gift.ms;
       config.when = gift.when;

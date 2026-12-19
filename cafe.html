@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9ede3"><title>Хоёр хүний жижиг кафе</title><style>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9ede3"><title>Хоёр хүний жижиг кафе</title>
+<meta name="description" content="Уух зүйлээ сонгоод, хоёулхнаа тухтай ярилцах урилгад хариулаарай.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Хоёр хүний жижиг кафе">
+<meta property="og:description" content="Уух зүйлээ сонгоод, хоёулхнаа тухтай ярилцах урилгад хариулаарай.">
+<meta property="og:url" content="https://ghostshdee.github.io/urilga-bolzoo/cafe.html">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Болзооны урилга — жишээ зураг">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 :root{--bg:#e9ede3;--paper:#faf8ee;--ink:#253e32;--muted:#546354;--accent:#315d45;--on:#ffffff;--line:#cbd1bf}
 
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;min-height:100svh;padding:28px 18px 40px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(100%,460px);margin:auto}header{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;letter-spacing:.12em;margin-bottom:28px}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,9vw,52px);font-weight:400;line-height:1.12;margin:16px 0}h2{font-size:25px;line-height:1.3;font-weight:500}p{margin:12px 0}.muted{color:var(--muted);font-size:14px}.tag{text-transform:uppercase;font-size:12px;letter-spacing:.16em}.panel{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 42px #0000000a}button,a.action{font:600 15px/1.4 system-ui,sans-serif;cursor:pointer;min-height:48px;padding:13px 18px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}button.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}.actions{display:grid;gap:10px;margin-top:22px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}.status{min-height:24px;font-size:14px}.message{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px dashed var(--line);border-radius:12px;user-select:text}.rule{border:0;border-top:1px solid var(--line);margin:22px 0}footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}.appear{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(8px)}}@media(min-width:800px){body{padding-top:54px}header{margin-bottom:40px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -19,8 +31,10 @@ header{color:#f6c58c}body::before{content:'';position:fixed;top:-90px;right:12%;
 <header><span>ХОЁУЛХНАА · ЖИЖИГ УРИЛГА</span><span aria-hidden="true">♡</span></header>
 <section id="menu" data-screen class="appear"><p class="tag">Өнөөдрийн онцгой санал</p><h1>Нэг аяга.<br>Хоёр хүний яриа.</h1><p class="muted"><span data-to></span>, ундаагаа чи сонго. Уулзах шалтаг надад бий.</p>
 <div class="panel menu"><div class="coffee-stage"><i class="steam" aria-hidden="true"></i><i class="steam s2" aria-hidden="true"></i><i class="steam s3" aria-hidden="true"></i><i class="pour" aria-hidden="true"></i><svg class="cup-art" viewBox="0 0 240 170" role="img" aria-label="Зүрхтэй аяга"><ellipse cx="117" cy="148" rx="90" ry="10" fill="#dce3d4"/><path d="M170 58h20c38 0 33 58-6 58h-14" fill="none" stroke="#315d45" stroke-width="10"/><path d="M43 51h133l-10 73q-4 22-52 22t-60-22Z" fill="#e3b68c" stroke="#315d45" stroke-width="3"/><ellipse cx="110" cy="51" rx="67" ry="15" fill="#6d4833" stroke="#315d45" stroke-width="3"/><path d="M97 41c-12-14-28 3 13 19 41-16 25-33 13-19q-13 10-26 0" fill="#faf1de"/><text id="cupLabel" x="110" y="105" text-anchor="middle" fill="#253e32" font-size="16">Сүүтэй кофе</text></svg></div>
-<p class="tag">Юу уух вэ?</p><div id="drinks" role="group" aria-label="Ундааны сонголт"></div><hr class="rule"><p id="orderNote" class="muted"></p><div class="actions"><button id="yes" class="primary">Тийм, захиалъя</button><button id="no">Өнөөдөр амжихгүй</button></div></div></section>
-<section id="accepted" data-screen hidden class="appear"><p class="tag">Захиалга авлаа</p><h2>Хамгийн гоё орц нь чи.</h2><div class="receipt"><p><span>Зочин</span><strong data-to></strong></p><p><span>Урьсан</span><strong data-from></strong></p><hr class="rule"><p><span id="chosen"></span><span>× 2</span></p><p><span>Ярих сэдэв</span><span>Дуусахгүй</span></p><hr class="rule"><p><strong>Нийт</strong><strong>Нэг гоё уулзалт</strong></p></div><p id="message" class="message"></p><div class="actions"><button id="copy" class="primary" type="button">Хариугаа хуулах</button><button id="send" class="action" type="button">💬 Мессеж илгээх</button></div><p class="muted">Хариу автоматаар илгээгдэхгүй. Хуулаад өөрөө явуулаарай.</p><div class="actions"><button id="back">Уух зүйлээ өөрчлөх</button></div></section>
+<p class="tag">Юу уух вэ?</p><div id="drinks" role="group" aria-label="Ундааны сонголт"></div><hr class="rule"><p id="orderNote" class="muted"></p><p class="muted">— <span data-from></span></p><div class="actions"><button id="yes" class="primary">Тийм, захиалъя</button><button id="no">Өнөөдөр амжихгүй</button></div></div></section>
+<section id="accepted" data-screen hidden class="appear"><p class="tag">Захиалга авлаа</p><h2>Хамгийн гоё орц нь чи.</h2><div class="receipt"><p><span>Зочин</span><strong data-to></strong></p><p><span>Урьсан</span><strong data-from></strong></p><hr class="rule"><p><span id="chosen"></span><span>× 2</span></p><p><span>Ярих сэдэв</span><span>Дуусахгүй</span></p><hr class="rule"><p><strong>Нийт</strong><strong>Нэг гоё уулзалт</strong></p></div>
+<div id="when" hidden></div>
+<p id="message" class="message"></p><div class="actions"><button id="copy" class="primary" type="button">Хариугаа хуулах</button><button id="send" class="action" type="button">💬 Мессеж илгээх</button></div><p class="muted">Хариу автоматаар илгээгдэхгүй. Хуулаад өөрөө явуулаарай.</p><div class="actions"><button id="back">Уух зүйлээ өөрчлөх</button></div></section>
 <section id="declined" data-screen hidden><h2>За, кофег чинь<br>өрөнд үлдээлээ ☺</h2><p>Өөр өдөр тухтайхан ярилцъя. Яарахгүй ээ.</p><button id="return">Цэс рүү буцах</button></section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <footer>Чамд зориулсан жижигхэн зориг.<br>Нэр, сонголтыг энэ хуудас хадгалахгүй.</footer>
@@ -40,21 +54,9 @@ function show(id) {
   if (heading) { heading.tabIndex = -1; heading.focus(); }
   $('status').textContent = '';
 }
-function setReply(text) {
-  $('message').textContent = text;
 
-}
 $('send').onclick = () => InvitationMusic.sendReply($('message').textContent, CONFIG.phone, CONFIG.messenger, $('send'));
-$('copy').onclick = async () => {
-  const text = $('message').textContent;
-  try { await navigator.clipboard.writeText(text); $('status').textContent = 'Хуулагдлаа. Чатандаа буулгаарай.'; return; } catch (_) {}
-  const area = document.createElement('textarea'); area.value = text; area.setAttribute('readonly','');
-  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(area); area.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch (_) {}
-  area.remove(); $('copy').focus();
-  $('status').textContent = ok ? 'Хуулагдлаа. Чатандаа буулгаарай.' : 'Хуулж чадсангүй. Дээрх зурвасыг удаан дарж эсвэл хулганаар сонгоод хуулна уу.';
-};
+$('copy').onclick = () => InvitationMusic.copyReply(CONFIG.messenger);
 let selected = CONFIG.drinks[0];
 function choose(drink) {
   selected = drink; $('cupLabel').textContent = drink;
@@ -66,8 +68,14 @@ CONFIG.drinks.forEach(drink => {
   const price = document.createElement('small'); price.textContent = 'Би даая'; b.append(label, price);
   b.onclick = () => choose(drink); $('drinks').append(b);
 });
-choose(selected); $('orderNote').textContent = CONFIG.ask;
-$('yes').onclick = () => { InvitationMusic.start?.();  $('chosen').textContent = selected; setReply(CONFIG.from + ', тийм ээ! ' + selected.toLowerCase() + ' уунгаа болзъё. Өдөр, цагаа тохиръё. — ' + CONFIG.to); show('accepted'); };
+choose(selected); InvitationMusic.renderAsk($('orderNote'), CONFIG.ask);
+$('yes').onclick = () => {
+  InvitationMusic.start?.();
+  $('chosen').textContent = selected;
+  show('accepted');
+  const text = CONFIG.from + ', тийм ээ! ' + selected.toLowerCase() + ' уунгаа болзъё.';
+  InvitationMusic.prepareReply(CONFIG, text + (CONFIG.when ? '' : ' Өдөр, цагаа тохиръё.'), true);
+};
 $('no').onclick = () => show('declined');
 $('back').onclick = $('return').onclick = () => show('menu');
 

@@ -1,3 +1,13 @@
+/* Тоглоомтой дөрвөн загварын нэр, асуулт, уулзалтын сонголт. */
+[data-screen] { overflow-wrap:anywhere; }
+[data-screen] #when:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:20px 0; }
+[data-screen] #when select {
+  width:100%; min-height:48px; padding:10px; font:inherit;
+  color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:12px;
+}
+[data-screen] #when select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.reply-messenger:not([hidden]) { display:inline-flex; justify-content:center; align-items:center; min-height:44px; padding:12px; color:inherit; }
+
 /* Хуучин хөвөх самбаруудыг шинэ тоглогч орлоно. */
 #legacySong, #music { display:none !important; }
 .inv-music[hidden], .inv-music [hidden] { display:none !important; }

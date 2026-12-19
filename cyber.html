@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Хоёулангийн болзоо — гурван жижиг сонголт</title><style>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Хоёулангийн болзоо — гурван жижиг сонголт</title>
+<meta name="description" content="Гурван асуултад хариулаад, хоёулангийнхаа болзоог төлөвлөөрэй.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Хоёулангийн болзоо — гурван жижиг сонголт">
+<meta property="og:description" content="Гурван асуултад хариулаад, хоёулангийнхаа болзоог төлөвлөөрэй.">
+<meta property="og:url" content="https://ghostshdee.github.io/urilga-bolzoo/cyber.html">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Болзооны урилга — жишээ зураг">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#302b46;--muted:#655e76;--accent:#6544a3;--paper:#fffdf7;--line:#d9cfe5}
 body{margin:0;min-height:100vh;min-height:100svh;background:#eee8f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:28px 18px 40px}
@@ -32,12 +44,15 @@ button{border-radius:0;background:#091c29}.option[aria-pressed=true]{background:
 #matching{padding:36px 24px;border:1px solid #ff89d8;background:#081722;margin-top:28px;overflow:hidden}.matchbar{height:14px;border:1px solid #90fbff;margin:28px 0}.matchbar i{display:block;height:100%;background:#8cf4ff;transform-origin:left;animation:match 1.8s linear both}.data{white-space:nowrap;color:#aacbdb;animation:stream 2s linear infinite}
 @keyframes match{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes stream{to{transform:translateX(-60%)}}
 #result h2{color:#fff;text-shadow:3px 0 #a20d67,-2px 0 #176d8c}.result-art{color:#a5fbff}
+#reply #when select{border-radius:0}
 [tabindex="-1"]:focus{outline:none}</style><link rel="stylesheet" href="assets/music.css"><script src="assets/music.js"></script></head>
 <body><main><header><span>ХОЁУЛАА · ЖИЖИГ УРИЛГА</span><span class="tag">02 / 03</span></header>
 <section id="quiz" data-screen><p class="eyebrow" id="intro"></p><h1>Болзоогоо<br>хамт бүтээе.</h1><p class="muted">Зөв, буруу хариулт байхгүй. Чиний дуртайг л мэдмээр байна.</p><div class="progress" aria-hidden="true"><span id="bar"></span></div><div class="panel"><p class="eyebrow" id="step" role="status"></p><h2 id="question"></h2><div class="stack" id="options" role="group" aria-labelledby="question"></div><p class="status" id="hint">Нэгийг сонгоорой.</p><div class="row"><button id="back">Буцах</button><button id="next" class="primary" disabled>Үргэлжлүүлэх</button></div></div></section>
 <section id="result" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний сонголтоор</p><div class="result-art" aria-hidden="true"><span>☕</span><span>♡</span></div><h2 id="resultTitle"></h2><p id="plan"></p><p id="invitation"></p><div class="stack"><button id="yes" class="primary">Тийм, энэ болзоонд явъя</button><button id="edit">Сонголтоо өөрчлөх</button><button id="no">Энэ удаа өнжье</button></div></section>
-<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2>Хариу бэлэн боллоо</h2><p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
-const CONFIG = { song: { youtube: 'rg0KzIXexL8', start: 0, dock: 'inline' },to:'Сараа',from:'Батаа',phone:''};
+<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2 id="replyHeading">Хариу бэлэн боллоо</h2>
+<div id="when" hidden></div>
+<p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
+const CONFIG = { song: { youtube: 'rg0KzIXexL8', start: 0, dock: 'inline' },to:'Сараа',from:'Батаа',phone:'',ask:'надтай ийм болзоонд явах уу?'};
 InvitationMusic.applyGift(CONFIG);
 const questions=[
  {title:'Хаана тухлах вэ?',options:[['☀','Гадаа салхилъя'],['⌂','Дотор тухалъя']]},
@@ -71,11 +86,17 @@ $('next').onclick=()=>{
   if(answers[step]===null)return;
   if(step<2){step++;render();$('question').tabIndex=-1;$('question').focus();return;}
   plan=buildPlan();$('plan').textContent=plan;$('resultTitle').textContent=answers[2]===0?'Яарахгүй, хоёулхнаа.':'Инээдтэй нэг уулзалт.';
-  $('invitation').textContent=CONFIG.to+', надтай ийм болзоонд явах уу? — '+CONFIG.from;show('result');
+  InvitationMusic.renderAsk($('invitation'), CONFIG.ask);
+  $('invitation').prepend(CONFIG.to + ', ');
+  $('invitation').append(' — ' + CONFIG.from);
+  show('result');
 };
 $('edit').onclick=()=>{show('quiz');render();};
-$('yes').onclick=()=>{ InvitationMusic.start?.(); reply(CONFIG.from+' аа, тийм ээ! '+plan+' Өдөр, цагаа хамт тохиръё. — '+CONFIG.to); };
-$('no').onclick=()=>reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа өнжье. — '+CONFIG.to);
+$('yes').onclick = () => {
+  InvitationMusic.start?.();
+  reply(CONFIG.from + ' аа, тийм ээ! ' + plan + (CONFIG.when ? '' : ' Өдөр, цагаа хамт тохиръё.'), true);
+};
+$('no').onclick=()=>reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа өнжье.');
 $('restart').onclick=()=>{answers=[null,null,null];step=0;render();show('quiz');};
 document.addEventListener('DOMContentLoaded',render);
 
@@ -87,20 +108,13 @@ function show(id) {
   const heading = $(id).querySelector('h1,h2');
   if (heading) {heading.tabIndex=-1; heading.focus();}
 }
-async function copyReply() {
-  const text=$('message').textContent;
-  let ok=false;
-  try {await navigator.clipboard.writeText(text);ok=true;} catch {
-    const field=document.createElement('textarea');field.value=text;
-    field.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(field);field.select();
-    try {ok=document.execCommand('copy');} catch {} field.remove();
-  }
-  $('status').textContent=ok?'Хуулагдлаа. Чатандаа буулгаад илгээгээрэй.':'Хуулж чадсангүй. Дээрх хариуг удаан дарж сонгоод хуулна уу.';
-}
 function sendReply() { return InvitationMusic.sendReply($('message').textContent, CONFIG.phone, CONFIG.messenger, $('send')); }
 
-function reply(text) {$('message').textContent=text;$('status').textContent='Одоогоор хариу илгээгдээгүй.';show('reply');}
-if ($('copy')) $('copy').onclick=copyReply;
+function reply(text, accepted = false) {
+  InvitationMusic.prepareReply(CONFIG, text, accepted);
+  show('reply');
+}
+$('copy').onclick = () => InvitationMusic.copyReply(CONFIG.messenger);
 if ($('send')) $('send').onclick=sendReply;
 
 // One bounded canvas, only runs while there are live particles.

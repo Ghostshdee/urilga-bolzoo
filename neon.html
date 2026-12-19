@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Цаасан мэргэ — чамд нэг зөгнөл</title><style>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Цаасан мэргэ — чамд нэг зөгнөл</title>
+<meta name="description" content="Өнгө, тоогоо сонгоод, цаасан мэргэний цаана ямар урилга байгааг олж мэдээрэй.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Цаасан мэргэ — чамд нэг зөгнөл">
+<meta property="og:description" content="Өнгө, тоогоо сонгоод, цаасан мэргэний цаана ямар урилга байгааг олж мэдээрэй.">
+<meta property="og:url" content="https://ghostshdee.github.io/urilga-bolzoo/neon.html">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Болзооны урилга — жишээ зураг">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#302b46;--muted:#655e76;--accent:#6544a3;--paper:#fffdf7;--line:#d9cfe5}
 body{margin:0;min-height:100vh;min-height:100svh;background:#eee8f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:28px 18px 40px}
@@ -38,13 +50,16 @@ h1{font-family:system-ui,sans-serif;font-weight:800;letter-spacing:-.05em}h1::af
 .fortune.opening button:nth-child(odd){transform:rotateY(-32deg) rotateX(22deg)}.fortune.opening button:nth-child(even){transform:rotateY(32deg) rotateX(-22deg)}
 #invite #question{color:#fff0fc;text-shadow:0 0 8px #ff8cda,0 0 28px #ed3bbf;animation:ignite 1s both}.heart{color:#ffa8e0;text-shadow:0 0 24px #fa5ad3}.prediction{color:#eee0ff}
 @keyframes ignite{0%,18%,26%{opacity:.35}12%,22%,40%,100%{opacity:1}}
+@media(max-width:360px){.fortune{width:94%}}
 [tabindex="-1"]:focus{outline:none}</style><link rel="stylesheet" href="assets/music.css"><script src="assets/music.js"></script></head>
 <body><main><header><span>ХОЁУЛАА · ЖИЖИГ УРИЛГА</span><span class="tag">01 / 03</span></header>
 <section id="game" data-screen><p class="eyebrow">Нугалаас бүрд нэг нууц</p><h1 id="greeting"></h1><p id="instruction" aria-live="polite">Эхлээд нэг өнгө сонгоорой.</p>
 <div class="fortune" id="fortune"><button data-color="Ягаан" aria-pressed="false">Ягаан</button><button data-color="Нил ягаан" aria-pressed="false">Нил ягаан</button><button data-color="Ногоон" aria-pressed="false">Ногоон</button><button data-color="Шар" aria-pressed="false">Шар</button></div>
 <div id="numbers" class="panel" hidden><p id="colorLabel"></p><p>Одоо нэг тоо сонго.</p><div class="row"><button data-number="1">1</button><button data-number="2">2</button><button data-number="3">3</button><button data-number="4">4</button></div></div></section>
 <section id="invite" class="panel reveal" data-screen hidden><p class="eyebrow">Цаасны хэлсэн үг</p><div class="heart" aria-hidden="true">♡</div><p id="prediction" class="prediction"></p><h2 id="question"></h2><p id="signature" class="muted"></p><div class="row"><button id="yes" class="primary">Тийм, болзъё</button><button id="no">Үгүй ээ</button></div><p class="muted">Мэргэ бол тоглоом. Хариу бол чинийх.</p><button id="again">Өөр мэргэ үзэх</button></section>
-<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2>Хариу бэлэн боллоо</h2><p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
+<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2 id="replyHeading">Хариу бэлэн боллоо</h2>
+<div id="when" hidden></div>
+<p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
 const CONFIG = { song: { youtube: 'rg0KzIXexL8', start: 0, dock: 'inline' },to:'Сараа',from:'Батаа',phone:'',ask:'Надтай болзоонд явах уу?'};
 InvitationMusic.applyGift(CONFIG);
 let selectedColor=0;
@@ -62,10 +77,10 @@ document.querySelectorAll('[data-color]').forEach((button,index)=>button.onclick
 });
 document.querySelectorAll('[data-number]').forEach(button=>button.onclick=()=>{
   $('prediction').textContent=predictions[(selectedColor+Number(button.dataset.number)-1)%predictions.length];
-  $('question').textContent=CONFIG.ask;$('signature').textContent='— '+CONFIG.from;show('invite');
+  InvitationMusic.renderAsk($('question'), CONFIG.ask);$('signature').textContent='— '+CONFIG.from;show('invite');
 });
-$('yes').onclick=()=>{ InvitationMusic.start?.(); reply(CONFIG.from+' аа, тийм ээ! Хоёулаа болзъё. — '+CONFIG.to); };
-$('no').onclick=()=>reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа болзохгүй ээ. — '+CONFIG.to);
+$('yes').onclick=()=>{ InvitationMusic.start?.(); reply(CONFIG.from+' аа, тийм ээ! Хоёулаа болзъё.', true); };
+$('no').onclick=()=>reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа болзохгүй ээ.');
 $('again').onclick=reset;$('restart').onclick=reset;
 document.addEventListener('DOMContentLoaded',reset);
 
@@ -77,20 +92,13 @@ function show(id) {
   const heading = $(id).querySelector('h1,h2');
   if (heading) {heading.tabIndex=-1; heading.focus();}
 }
-async function copyReply() {
-  const text=$('message').textContent;
-  let ok=false;
-  try {await navigator.clipboard.writeText(text);ok=true;} catch {
-    const field=document.createElement('textarea');field.value=text;
-    field.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(field);field.select();
-    try {ok=document.execCommand('copy');} catch {} field.remove();
-  }
-  $('status').textContent=ok?'Хуулагдлаа. Чатандаа буулгаад илгээгээрэй.':'Хуулж чадсангүй. Дээрх хариуг удаан дарж сонгоод хуулна уу.';
-}
 function sendReply() { return InvitationMusic.sendReply($('message').textContent, CONFIG.phone, CONFIG.messenger, $('send')); }
 
-function reply(text) {$('message').textContent=text;$('status').textContent='Одоогоор хариу илгээгдээгүй.';show('reply');}
-if ($('copy')) $('copy').onclick=copyReply;
+function reply(text, accepted = false) {
+  InvitationMusic.prepareReply(CONFIG, text, accepted);
+  show('reply');
+}
+$('copy').onclick = () => InvitationMusic.copyReply(CONFIG.messenger);
 if ($('send')) $('send').onclick=sendReply;
 
 // One bounded canvas, only runs while there are live particles.

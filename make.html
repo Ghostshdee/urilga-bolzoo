@@ -273,7 +273,6 @@ footer a, .guide a { display: inline-flex; align-items: center; min-height: 44px
       <div id="question">
         <label for="ask">Юу гэж урих вэ?</label>
         <textarea id="ask" rows="2" maxlength="120">Надтай *болзоонд* явах уу?</textarea>
-        <p class="note" id="plainNote" hidden>Энэ загварт одны тэмдэггүйгээр асуулт харагдана.</p>
         <p class="note" id="emNote">Онцлох үгээ хоёр одны дунд бичээрэй. Жишээ нь <em>*болзоонд*</em>.</p>
       </div>
       <p class="note" id="quizNote" hidden>«Кибер» загварт та хоёрын болзоог гурван асуултын хариугаар төлөвлөнө.</p>
@@ -383,16 +382,8 @@ function linkFor(file, hash) {
 
 const fields = ['to', 'from', 'ask', 'yt', 'ph', 'ms', 'dock'];
 const chosenStyle = () => document.querySelector('[name=style]:checked').value;
-function supportsPlan(file) {
-  return !['cyber.html', 'neon.html', 'glow.html', 'cafe.html'].includes(file);
-}
-
 function updateStyle() {
-  const file = chosenStyle();
-  $('question').hidden = file === 'cyber.html';
-  $('quizNote').hidden = file !== 'cyber.html';
-  $('plainNote').hidden = supportsPlan(file);
-  $('emNote').hidden = $('whenLabel').hidden = !supportsPlan(file);
+  $('quizNote').hidden = chosenStyle() !== 'cyber.html';
 }
 
 function save() {
@@ -448,13 +439,11 @@ $('form').addEventListener('submit', (e) => {
   if (ms && !/^[A-Za-z0-9.]{1,50}$/.test(ms)) { ms = ''; $('msNote').textContent = 'Мессенжерийн нэр буруу тул линкэд оруулаагүй.'; }
 
   const file = chosenStyle();
-  const plan = supportsPlan(file);
   const o = { v: 1, to };
   const from = clean($('from').value, 24);
-  /* Тоглоомтой загваруудад нэр хоосон бол жишээ нэр гардаг. */
-  if (from || !plan) o.from = from || 'Нууц хүн';
+  if (from) o.from = from;
   const ask = clean($('ask').value, 120);
-  if (file !== 'cyber.html' && ask) o.ask = plan ? ask : ask.replace(/\*/g, '');
+  if (ask) o.ask = ask;
   if (y.id) { o.yt = y.id; if (y.t) o.t = y.t; }
   o.dk = $('dock').value === 'corner' ? 'corner' : 'inline';
   if (ph) o.ph = ph;

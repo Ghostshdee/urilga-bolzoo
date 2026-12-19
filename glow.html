@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Тийм гэлээ — нэг сайхан дурсамж</title><style>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b091b"><title>Тийм гэлээ — нэг сайхан дурсамж</title>
+<meta name="description" content="Чамд нэг асуулт байна. Тийм гэж хариулбал дурсгалын картаа хадгалаарай.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тийм гэлээ — нэг сайхан дурсамж">
+<meta property="og:description" content="Чамд нэг асуулт байна. Тийм гэж хариулбал дурсгалын картаа хадгалаарай.">
+<meta property="og:url" content="https://ghostshdee.github.io/urilga-bolzoo/glow.html">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Болзооны урилга — жишээ зураг">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#302b46;--muted:#655e76;--accent:#6544a3;--paper:#fffdf7;--line:#d9cfe5}
 body{margin:0;min-height:100vh;min-height:100svh;background:#eee8f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:28px 18px 40px}
@@ -31,13 +43,16 @@ h1{font-size:clamp(42px,11vw,58px)}.panel{background:#21162fdd;box-shadow:0 0 35
 .poster{background:radial-gradient(ellipse at 20% 10%,#ffcae333,transparent 55%),var(--poster-bg,#762f45);color:var(--poster-ink,#fff2de);box-shadow:0 0 45px #f492cd35;animation:assemble .9s cubic-bezier(.2,.8,.2,1) both}.poster::before{opacity:.8;box-shadow:inset 0 0 20px #ffd1ee55,0 0 14px #ffd1ee55}.poster::after{content:'';position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,#fff5 50%,transparent 60%);transform:translateX(-70%);animation:sweep 1.7s .4s both;pointer-events:none}.poster .symbol,.poster h2{text-shadow:0 0 16px currentColor}.poster .symbol{animation:assemble 1.2s both}
 @keyframes assemble{from{opacity:0;transform:translateY(28px) scale(.9) rotate(-4deg)}to{opacity:1;transform:none}}@keyframes sweep{to{transform:translateX(70%)}}
 .themes{display:grid;grid-template-columns:1fr}.poster p{font-family:system-ui,sans-serif}
+.poster.long{aspect-ratio:auto;min-height:500px}.poster.long #names{font-size:16px}
 [tabindex="-1"]:focus{outline:none}</style><link rel="stylesheet" href="assets/music.css"><script src="assets/music.js"></script></head>
 <body><main><header><span>ХОЁУЛАА · ЖИЖИГ УРИЛГА</span><span class="tag">03 / 03</span></header>
 <section id="invite" data-screen><p class="eyebrow">Нэг асуулт · Нэг сайхан эхлэл</p><h1 id="greeting"></h1><div class="seal" aria-hidden="true">♡</div><div class="panel"><h2 id="question"></h2><p id="signature" class="muted"></p><div class="row"><button id="yes" class="primary">Тийм ээ!</button><button id="no">Үгүй ээ</button></div></div></section>
 <section id="card" data-screen hidden><p class="eyebrow">Энэ агшныг хадгалъя</p><h1 tabindex="-1">Тийм гэлээ!</h1><p class="muted">Хүсвэл өөртөө хадгал. Нийтлэх эсэхээ хоёулаа шийдээрэй.</p>
 <div class="poster" id="poster" role="img" aria-label="Тийм гэлээ гэсэн нэргүй босоо дурсгалын карт"><small>ХОЁУЛАА · НЭГ САЙХАН ЭХЛЭЛ</small><div><div class="symbol" aria-hidden="true">♡</div><h2>Тийм<br>гэлээ!</h2><p id="names">Хоёр хүн.<br>Нэг гоё болзоо.</p></div><div class="bottom">Үргэлжлэл нь биднийх.</div></div>
 <div class="panel"><label><input id="includeNames" type="checkbox">Карт дээр нэрсийг харуулах</label><p class="muted">Утас, газар, цаг карт дээр орохгүй.</p><div class="row themes" role="group" aria-label="Картын өнгө"><button data-theme="0" aria-pressed="true">Сарнай</button><button data-theme="1" aria-pressed="false">Шөнийн хөх</button><button data-theme="2" aria-pressed="false">Цаасан шар</button></div><div class="stack" style="margin-top:18px"><button id="download" class="primary">Босоо зургийг татах</button><button id="cardRestart">Эхнээс нь үзэх</button></div><p id="exportStatus" class="status" role="status" aria-live="polite"></p></div></section>
-<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2>Хариу бэлэн боллоо</h2><p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
+<section id="reply" class="panel reveal" data-screen hidden><p class="eyebrow">Чиний шийдвэр</p><h2 id="replyHeading">Хариу бэлэн боллоо</h2>
+<div id="when" hidden></div>
+<p id="message" class="message"></p><div class="stack"><button id="copy" class="primary">Хариуг хуулах</button><button id="send">💬 Мессеж илгээх</button><button id="restart">Дахин эхлэх</button></div><p id="status" class="status" role="status" aria-live="polite"></p><p class="muted">Хариугаа өөрөө илгээгээрэй. Энэ хуудас автоматаар мэдэгдэхгүй.</p></section><footer>Зөвхөн чамд зориулсан жижигхэн зориг.<br>Сүлжээгүй ч нээгдэнэ · Өгөгдөл хадгалахгүй</footer><noscript><p>Урилгыг тоглуулахын тулд хөтчийн скрипт ажиллуулах тохиргоог асаана уу.</p></noscript></main><script>
 const CONFIG = { song: { youtube: 'rg0KzIXexL8', start: 0, dock: 'inline' },to:'Сараа',from:'Батаа',phone:'',ask:'Надтай болзоонд явах уу?'};
 InvitationMusic.applyGift(CONFIG);
 const palettes=[['#762f45','#fff2de'],['#243f50','#fce9ba'],['#f9eacb','#71344b']];
@@ -46,14 +61,24 @@ function updatePoster() {
   const named=$('includeNames').checked;
   $('names').textContent=named?CONFIG.to+' + '+CONFIG.from:'Хоёр хүн. Нэг гоё болзоо.';
   $('poster').className='poster '+(['','blue','cream'][theme]);
+  $('poster').classList.toggle('long', named && $('names').textContent.length > 20);
   $('poster').setAttribute('aria-label','Тийм гэлээ. '+$('names').textContent+' Үргэлжлэл нь биднийх.');
   $('exportStatus').textContent='';
 }
 function reset() {accepted=false;$('includeNames').checked=false;theme=0;document.querySelectorAll('[data-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.theme==='0')));updatePoster();show('invite');}
 document.querySelectorAll('[data-theme]').forEach(button=>button.onclick=()=>{theme=Number(button.dataset.theme);document.querySelectorAll('[data-theme]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));updatePoster();});
 $('includeNames').onchange=updatePoster;
-$('yes').onclick=()=>{accepted=true;updatePoster();show('card');};
-$('no').onclick=()=>{accepted=false;reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа болзохгүй ээ. — '+CONFIG.to);};
+$('yes').onclick = () => {
+  accepted = true;
+  updatePoster();
+  show('card');
+  if (CONFIG.when !== undefined) {
+    $('cardRestart').hidden = true;
+    InvitationMusic.prepareReply(CONFIG, CONFIG.from + ' аа, тийм ээ! Хоёулаа болзъё.', true);
+    $('reply').hidden = false;
+  }
+};
+$('no').onclick=()=>{accepted=false;reply(CONFIG.from+' аа, урьсанд баярлалаа. Энэ удаа болзохгүй ээ.');};
 $('restart').onclick=reset;$('cardRestart').onclick=reset;
 // Зургийн бүх бичвэрийг төхөөрөмжийн фонтоор зурна. Гаднын зураг татахгүй.
 function fitText(context,text,y,maxSize,minSize=18) {
@@ -85,7 +110,7 @@ $('download').onclick=()=>{
     $('exportStatus').textContent='Зураг бэлэн. Татсан файлуудаа шалгаарай. Татагдаагүй бол картын дэлгэцийн зургийг авч болно.';
   },'image/png');}catch{button.disabled=false;$('exportStatus').textContent='Зургийг татаж чадсангүй. Картын дэлгэцийн зургийг аваарай.';}
 };
-document.addEventListener('DOMContentLoaded',()=>{$('greeting').textContent=CONFIG.to+', чамд нэг асуулт байна.';$('question').textContent=CONFIG.ask;$('signature').textContent='— '+CONFIG.from;reset();});
+document.addEventListener('DOMContentLoaded',()=>{$('greeting').textContent=CONFIG.to+', чамд нэг асуулт байна.';InvitationMusic.renderAsk($('question'), CONFIG.ask);$('signature').textContent='— '+CONFIG.from;reset();});
 
 
 function $(id) { return document.getElementById(id); }
@@ -95,20 +120,13 @@ function show(id) {
   const heading = $(id).querySelector('h1,h2');
   if (heading) {heading.tabIndex=-1; heading.focus();}
 }
-async function copyReply() {
-  const text=$('message').textContent;
-  let ok=false;
-  try {await navigator.clipboard.writeText(text);ok=true;} catch {
-    const field=document.createElement('textarea');field.value=text;
-    field.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(field);field.select();
-    try {ok=document.execCommand('copy');} catch {} field.remove();
-  }
-  $('status').textContent=ok?'Хуулагдлаа. Чатандаа буулгаад илгээгээрэй.':'Хуулж чадсангүй. Дээрх хариуг удаан дарж сонгоод хуулна уу.';
-}
 function sendReply() { return InvitationMusic.sendReply($('message').textContent, CONFIG.phone, CONFIG.messenger, $('send')); }
 
-function reply(text) {$('message').textContent=text;$('status').textContent='Одоогоор хариу илгээгдээгүй.';show('reply');}
-if ($('copy')) $('copy').onclick=copyReply;
+function reply(text, accepted = false) {
+  InvitationMusic.prepareReply(CONFIG, text, accepted);
+  show('reply');
+}
+$('copy').onclick = () => InvitationMusic.copyReply(CONFIG.messenger);
 if ($('send')) $('send').onclick=sendReply;
 
 // One bounded canvas, only runs while there are live particles.
