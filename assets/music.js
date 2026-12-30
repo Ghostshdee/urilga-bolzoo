@@ -131,8 +131,15 @@
         catch (error) { if (error && error.name === 'AbortError') return; }
       }
       const ok = await copyText(text);
+      if (button._label == null) button._label = button.innerHTML;
       button.textContent = ok ? 'Хуулагдлаа ✓ — чатандаа буулгаарай' : 'Хуулж чадсангүй — хариугаа гараар сонгоорой';
       if (ok) showMessenger(button, messenger);
+    },
+    /* Хариу өөрчлөгдвөл илгээх товч дээр өмнөх «Хуулагдлаа ✓» үлдэх ёсгүй */
+    freshReply(button) {
+      if (!button || button._label == null) return;
+      button.innerHTML = button._label;
+      button._label = null;
     },
     applyGift(config) {
       /* Нээлттэй загварт өөр урилгын холбоос оруулахад зөвхөн хэш солигдож болно. */

@@ -9,7 +9,11 @@
 <meta property="og:title" content="Хусах карт — жижиг урилга">
 <meta property="og:description" content="Алтлаг бүрхүүлийг хусаад асуултаа уншаарай.">
 <meta property="og:locale" content="mn_MN">
+<meta property="og:url" content="https://ghostshdee.github.io/urilga-bolzoo/scratch.html">
 <meta property="og:image" content="https://ghostshdee.github.io/urilga-bolzoo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Болзооны урилга — жишээ зураг">
 <meta name="theme-color" content="#F7F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +44,7 @@ main { width: 100%; max-width: 380px; text-align: center; }
 .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 h1, .ask { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 24px; }
+h1:focus { outline: none; }
 .btn {
   appearance: none; border: 0; border-radius: 999px; cursor: pointer;
   font: 600 16px/1 Onest, sans-serif; padding: 15px 26px; min-height: 48px;
@@ -151,12 +156,12 @@ footer a { color: var(--ink); font-weight: 600; }
   </section>
 
   <section id="plan" class="hidden">
-    <h1>Йэй! 💛</h1>
+    <h1 id="planT" tabindex="-1">Йэй! 💛</h1>
     <div class="card">
       <div id="whenBox">
-        <div class="step"><h2>Аль өдөр?</h2><div class="chips" id="days"></div></div>
-        <div class="step"><h2>Хэдэн цагт?</h2><div class="chips" id="hours"></div></div>
-        <div class="step"><h2>Хаана?</h2><div class="chips" id="places"></div></div>
+        <div class="step"><h2 id="qDay">Аль өдөр?</h2><div class="chips" id="days" role="group" aria-labelledby="qDay"></div></div>
+        <div class="step"><h2 id="qHour">Хэдэн цагт?</h2><div class="chips" id="hours" role="group" aria-labelledby="qHour"></div></div>
+        <div class="step"><h2 id="qPlace">Хаана?</h2><div class="chips" id="places" role="group" aria-labelledby="qPlace"></div></div>
       </div>
       <p class="msg" id="msg" aria-live="polite"></p>
       <div class="row">
@@ -353,6 +358,7 @@ function yes() {
   if (G.ms) $('msLink').href = 'https://m.me/' + G.ms;
   updateMsg();
   window.scrollTo(0, 0);
+  $('planT').focus({ preventScroll: true });   // гар, дэлгэц уншигч эндээс үргэлжилнэ
 }
 
 // 4. Хариу
@@ -361,26 +367,30 @@ function message() {
   const parts = [pick.day, pick.hour && (/^\d/.test(pick.hour) ? pick.hour + ' цагт' : pick.hour), pick.place && (SAY[pick.place] || pick.place)].filter(Boolean).join(' ');
   return parts ? 'Тийм ээ! ' + parts + ' болзъё 💕' : 'Тийм ээ! Болзъё 💕';
 }
+const COPY = $('copyBtn').innerHTML;
 function updateMsg() {
   const m = message();
   $('msg').textContent = m;
+  $('copyBtn').innerHTML = COPY;   // сонголт өөрчлөгдвөл «Хуулагдлаа ✓» үлдэх ёсгүй
+  InvitationMusic.freshReply?.($('sendBtn'));
 }
-function copyText(t) {
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => fallback(t));
-  fallback(t); return Promise.resolve();
-}
-function fallback(t) {
+// Үнэхээр хуулагдсан бол л true
+async function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* доорх нөөц арга */ } }
   const a = document.createElement('textarea');
   a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
   document.body.appendChild(a); a.select();
-  try { document.execCommand('copy'); } catch (e) {}
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
   a.remove();
+  return ok;
 }
 function toast(t) { $('toast').textContent = t; setTimeout(() => { $('toast').textContent = ''; }, 3500); }
 // Мессеж илгээх: утас байвал sms → үгүй бол share цонх → дэмжихгүй/алдаа бол хуулах
 $('sendBtn').addEventListener('click', () => InvitationMusic.sendReply(message(), G.ph, G.ms, $('sendBtn')));
-$('copyBtn').addEventListener('click', () => copyText(message()).then(() => {
-  $('copyBtn').textContent = 'Хуулагдлаа ✓ — чатандаа буулгаарай';
+$('copyBtn').addEventListener('click', () => copyText(message()).then(ok => {
+  $('copyBtn').textContent = ok ? 'Хуулагдлаа ✓ — чатандаа буулгаарай' : 'Хуулж чадсангүй — дээрх үгийг гараар сонгоорой';
+  if (!ok) return;
   if (G.ms) $('msLink').classList.remove('hidden'); }));
 </script>
 </body>

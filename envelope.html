@@ -540,6 +540,7 @@ function showReply(text) {
   $('reply').hidden = false;
   $('status').textContent = '';
   $('copy').innerHTML = '<span aria-hidden="true">📋</span> Чатанд хуулах';
+  InvitationMusic.freshReply?.($('send'));
 }
 
 async function copyText(t) {
